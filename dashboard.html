@@ -1,0 +1,2609 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ManyangaOS</title>
+    <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,400&display=swap" rel="stylesheet">
+    <style>
+         :root {
+            --bg: #0c0e14;
+            --s1: #12141d;
+            --s2: #191c27;
+            --s3: #1f2232;
+            --border: #252838;
+            --border2: #2e3248;
+            --t1: #e4e6f0;
+            --t2: #8288a4;
+            --t3: #4d5270;
+            --blue: #3b7fff;
+            --blue2: #5c9aff;
+            --blue3: #1a3a7a;
+            --green: #0fb87a;
+            --green2: #0a8a5c;
+            --red: #f04e4e;
+            --red2: #7a1f1f;
+            --amber: #f5a623;
+            --amber2: #7a4e0a;
+            --nav-w: 210px;
+            --top-h: 54px;
+        }
+        
+        body.theme-light {
+            --bg: #f4f5f9;
+            --s1: #ffffff;
+            --s2: #f0f2f8;
+            --s3: #e4e7f0;
+            --border: #dde0ec;
+            --border2: #c8ccde;
+            --t1: #0f1117;
+            --t2: #4d5270;
+            --t3: #8288a4;
+            --blue: #2563eb;
+            --blue2: #1d4ed8;
+            --blue3: #dbeafe;
+            --green: #059669;
+            --red: #dc2626;
+            --amber: #d97706;
+        }
+        
+        body.theme-green {
+            --bg: #080e0c;
+            --s1: #0d1612;
+            --s2: #111e18;
+            --s3: #162620;
+            --border: #1e3028;
+            --border2: #264038;
+            --t1: #e0f0ea;
+            --t2: #6aaa88;
+            --t3: #3a6650;
+            --blue: #0fb87a;
+            --blue2: #34d49a;
+            --blue3: #0a3d28;
+        }
+        
+        body.theme-purple {
+            --bg: #0a080e;
+            --s1: #120d1a;
+            --s2: #181224;
+            --s3: #1e162e;
+            --border: #2a1f40;
+            --border2: #382a54;
+            --t1: #ede4f8;
+            --t2: #9b82cc;
+            --t3: #5a4480;
+            --blue: #8b5cf6;
+            --blue2: #a78bfa;
+            --blue3: #2d1a5c;
+        }
+        
+        body.theme-red {
+            --bg: #0e0808;
+            --s1: #1a0d0d;
+            --s2: #241212;
+            --s3: #2e1616;
+            --border: #401f1f;
+            --border2: #542a2a;
+            --t1: #f8e4e4;
+            --t2: #cc8282;
+            --t3: #804444;
+            --blue: #f04e4e;
+            --blue2: #fa7878;
+            --blue3: #5c1a1a;
+        }
+        
+        *,
+        *::before,
+        *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        html,
+        body {
+            height: 100%;
+        }
+        
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: var(--bg);
+            color: var(--t1);
+            display: flex;
+            min-height: 100vh;
+            font-size: 14px;
+        }
+        
+        .sidebar {
+            width: var(--nav-w);
+            background: var(--s1);
+            border-right: 1px solid var(--border);
+            display: flex;
+            flex-direction: column;
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 100vh;
+            z-index: 200;
+        }
+        
+        .sidebar::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 2px;
+            height: 100%;
+            background: linear-gradient(to bottom, var(--blue), transparent 60%);
+        }
+        
+        .logo {
+            padding: 20px 18px 16px;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+        }
+        
+        .logo-mark {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .logo-icon {
+            width: 32px;
+            height: 32px;
+            background: var(--blue);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+        
+        .logo-wordmark {
+            font-family: 'Syne', sans-serif;
+            font-weight: 800;
+            font-size: 17px;
+            letter-spacing: -0.5px;
+            color: var(--t1);
+        }
+        
+        .logo-wordmark span {
+            color: var(--blue2);
+        }
+        
+        .logo-sub {
+            font-size: 10px;
+            color: var(--t3);
+            padding-left: 40px;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+        }
+        
+        .nav {
+            flex: 1;
+            padding: 10px 8px;
+            overflow-y: auto;
+        }
+        
+        .nav-section {
+            font-size: 9px;
+            font-weight: 600;
+            color: var(--t3);
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            padding: 14px 10px 4px;
+        }
+        
+        .nav-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 9px 10px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 13px;
+            font-weight: 400;
+            color: var(--t2);
+            transition: all 0.15s;
+            user-select: none;
+        }
+        
+        .nav-item svg {
+            flex-shrink: 0;
+            opacity: 0.6;
+        }
+        
+        .nav-item:hover {
+            background: var(--s2);
+            color: var(--t1);
+        }
+        
+        .nav-item:hover svg {
+            opacity: 0.9;
+        }
+        
+        .nav-item.active {
+            background: var(--blue3);
+            color: var(--blue2);
+            font-weight: 500;
+        }
+        
+        .nav-item.active svg {
+            opacity: 1;
+            stroke: var(--blue2);
+        }
+        
+        .sidebar-foot {
+            padding: 14px 16px;
+            border-top: 1px solid var(--border);
+        }
+        
+        .srv-status {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 11px;
+            color: var(--t3);
+        }
+        
+        .srv-dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: var(--green);
+            flex-shrink: 0;
+            box-shadow: 0 0 0 2px rgba(15, 184, 122, 0.2);
+        }
+        
+        .srv-dot.off {
+            background: var(--red);
+            box-shadow: 0 0 0 2px rgba(240, 78, 78, 0.2);
+        }
+        
+        .main {
+            margin-left: var(--nav-w);
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+        
+        .topbar {
+            height: var(--top-h);
+            background: var(--s1);
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 24px;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .topbar-title {
+            font-family: 'Syne', sans-serif;
+            font-size: 16px;
+            font-weight: 700;
+            color: var(--t1);
+        }
+        
+        .topbar-right {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        
+        .live-pill {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            background: rgba(15, 184, 122, 0.12);
+            border: 1px solid rgba(15, 184, 122, 0.25);
+            color: var(--green);
+            font-size: 11px;
+            font-weight: 500;
+            padding: 4px 10px;
+            border-radius: 20px;
+            letter-spacing: 0.03em;
+        }
+        
+        .live-dot {
+            width: 5px;
+            height: 5px;
+            border-radius: 50%;
+            background: var(--green);
+            animation: blink 1.4s infinite;
+        }
+        
+        @keyframes blink {
+            0%,
+            100% {
+                opacity: 1
+            }
+            50% {
+                opacity: 0.3
+            }
+        }
+        
+        .clock {
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 13px;
+            color: var(--t3);
+            letter-spacing: 0.05em;
+        }
+        
+        .srv-banner {
+            background: rgba(240, 78, 78, 0.1);
+            border-bottom: 1px solid rgba(240, 78, 78, 0.2);
+            color: var(--red);
+            padding: 9px 24px;
+            font-size: 12px;
+            display: none;
+        }
+        
+        .page {
+            display: none;
+            padding: 22px 24px;
+            flex: 1;
+        }
+        
+        .page.active {
+            display: block;
+        }
+        
+        .ph {
+            margin-bottom: 20px;
+        }
+        
+        .ph-title {
+            font-family: 'Syne', sans-serif;
+            font-weight: 700;
+            font-size: 20px;
+            color: var(--t1);
+        }
+        
+        .ph-sub {
+            font-size: 12px;
+            color: var(--t3);
+            margin-top: 3px;
+        }
+        
+        .metrics {
+            display: grid;
+            grid-template-columns: 1.4fr 1fr 1fr 1fr;
+            gap: 14px;
+            margin-bottom: 22px;
+        }
+        
+        .metric {
+            background: var(--s1);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 18px 20px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .metric::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 2px;
+        }
+        
+        .metric.m-blue::after {
+            background: var(--blue);
+        }
+        
+        .metric.m-red::after {
+            background: var(--red);
+        }
+        
+        .metric.m-green::after {
+            background: var(--green);
+        }
+        
+        .metric.m-amber::after {
+            background: var(--amber);
+        }
+        
+        .metric-label {
+            font-size: 10px;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--t3);
+            margin-bottom: 10px;
+        }
+        
+        .metric-val {
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 34px;
+            font-weight: 600;
+            color: var(--t1);
+            line-height: 1;
+        }
+        
+        .metric.m-red .metric-val {
+            color: var(--red);
+        }
+        
+        .metric.m-green .metric-val {
+            color: var(--green);
+        }
+        
+        .metric.m-amber .metric-val {
+            color: var(--amber);
+        }
+        
+        .metric-sub {
+            font-size: 11px;
+            color: var(--t3);
+            margin-top: 6px;
+        }
+        
+        .metric-icon {
+            position: absolute;
+            top: 16px;
+            right: 16px;
+            opacity: 0.07;
+        }
+        
+        .card {
+            background: var(--s1);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            overflow: hidden;
+        }
+        
+        .card-head {
+            padding: 14px 18px;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        
+        .card-title {
+            font-family: 'Syne', sans-serif;
+            font-weight: 600;
+            font-size: 13px;
+            color: var(--t1);
+            letter-spacing: 0.01em;
+        }
+        
+        .card-body {
+            padding: 0 18px;
+        }
+        
+        .cb-blue {
+            background: rgba(59, 127, 255, 0.12);
+            color: var(--blue2);
+            font-size: 11px;
+            font-weight: 500;
+            padding: 3px 10px;
+            border-radius: 20px;
+        }
+        
+        .cb-red {
+            background: rgba(240, 78, 78, 0.12);
+            color: var(--red);
+            font-size: 11px;
+            font-weight: 500;
+            padding: 3px 10px;
+            border-radius: 20px;
+        }
+        
+        .cb-green {
+            background: rgba(15, 184, 122, 0.12);
+            color: var(--green);
+            font-size: 11px;
+            font-weight: 500;
+            padding: 3px 10px;
+            border-radius: 20px;
+        }
+        
+        .cb-amber {
+            background: rgba(245, 166, 35, 0.12);
+            color: var(--amber);
+            font-size: 11px;
+            font-weight: 500;
+            padding: 3px 10px;
+            border-radius: 20px;
+        }
+        
+        .g2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+            margin-bottom: 16px;
+        }
+        
+        .g3 {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 16px;
+            margin-bottom: 16px;
+        }
+        
+        .gf {
+            margin-bottom: 16px;
+        }
+        
+        .search-row {
+            display: flex;
+            gap: 8px;
+            padding: 12px 0 4px;
+            border-bottom: 1px solid var(--border);
+            margin-bottom: 2px;
+        }
+        
+        .s-input {
+            flex: 1;
+            background: var(--s2);
+            border: 1px solid var(--border);
+            border-radius: 7px;
+            color: var(--t1);
+            font-family: 'DM Sans', sans-serif;
+            font-size: 13px;
+            padding: 7px 12px;
+            outline: none;
+            transition: border 0.15s;
+        }
+        
+        .s-input:focus {
+            border-color: var(--blue);
+        }
+        
+        .s-input::placeholder {
+            color: var(--t3);
+        }
+        
+        .s-select {
+            background: var(--s2);
+            border: 1px solid var(--border);
+            border-radius: 7px;
+            color: var(--t2);
+            font-family: 'DM Sans', sans-serif;
+            font-size: 12px;
+            padding: 7px 10px;
+            outline: none;
+            cursor: pointer;
+        }
+        
+        .v-row {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 11px 0;
+            border-bottom: 1px solid var(--border);
+            transition: background 0.1s;
+            cursor: default;
+        }
+        
+        .v-row:last-child {
+            border-bottom: none;
+        }
+        
+        .v-row:hover {
+            background: var(--s2);
+            margin: 0 -18px;
+            padding: 11px 18px;
+        }
+        
+        .plate-badge {
+            background: #f5f5f0;
+            color: #111;
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 11px;
+            font-weight: 600;
+            padding: 3px 8px;
+            border-radius: 4px;
+            border: 1px solid #ccc;
+            border-bottom: 2px solid #aaa;
+            white-space: nowrap;
+            letter-spacing: 0.05em;
+            min-width: 82px;
+            text-align: center;
+        }
+        
+        .v-info {
+            flex: 1;
+        }
+        
+        .v-driver {
+            font-size: 12px;
+            color: var(--t2);
+            margin-top: 1px;
+        }
+        
+        .v-route {
+            font-size: 11px;
+            color: var(--t3);
+        }
+        
+        .v-speed {
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 15px;
+            font-weight: 600;
+            min-width: 70px;
+            text-align: right;
+        }
+        
+        .spd-ok {
+            color: var(--green);
+        }
+        
+        .spd-bad {
+            color: var(--red);
+        }
+        
+        .s-pill {
+            font-size: 10px;
+            font-weight: 500;
+            padding: 3px 9px;
+            border-radius: 20px;
+            letter-spacing: 0.03em;
+            white-space: nowrap;
+        }
+        
+        .sp-moving {
+            background: rgba(15, 184, 122, 0.12);
+            color: var(--green);
+        }
+        
+        .sp-speed {
+            background: rgba(240, 78, 78, 0.12);
+            color: var(--red);
+        }
+        
+        .sp-parked {
+            background: rgba(245, 166, 35, 0.12);
+            color: var(--amber);
+        }
+        
+        .sp-unknown {
+            background: var(--s3);
+            color: var(--t3);
+        }
+        
+        .pulse {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            flex-shrink: 0;
+        }
+        
+        .pd-go {
+            background: var(--green);
+            box-shadow: 0 0 0 3px rgba(15, 184, 122, 0.15);
+        }
+        
+        .pd-bad {
+            background: var(--red);
+            box-shadow: 0 0 0 3px rgba(240, 78, 78, 0.15);
+            animation: blink 1s infinite;
+        }
+        
+        .pd-prk {
+            background: var(--amber);
+        }
+        
+        .pd-unk {
+            background: var(--t3);
+        }
+        
+        .a-row {
+            display: flex;
+            gap: 12px;
+            padding: 12px 0;
+            border-bottom: 1px solid var(--border);
+            align-items: flex-start;
+        }
+        
+        .a-row:last-child {
+            border-bottom: none;
+        }
+        
+        .a-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--red);
+            flex-shrink: 0;
+            margin-top: 5px;
+            animation: blink 1s infinite;
+        }
+        
+        .a-info {
+            flex: 1;
+        }
+        
+        .a-plate {
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--t1);
+        }
+        
+        .a-detail {
+            font-size: 11px;
+            color: var(--t2);
+            margin-top: 2px;
+        }
+        
+        .a-fine {
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 11px;
+            font-weight: 600;
+            color: var(--red);
+            background: rgba(240, 78, 78, 0.1);
+            border: 1px solid rgba(240, 78, 78, 0.2);
+            padding: 3px 8px;
+            border-radius: 6px;
+            white-space: nowrap;
+        }
+        
+        #map {
+            height: 380px;
+            width: 100%;
+        }
+        
+        #trip-map {
+            height: 420px;
+            width: 100%;
+        }
+        
+        #geo-map {
+            height: 420px;
+            width: 100%;
+        }
+        
+        .map-mini-row {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 0;
+            border-bottom: 1px solid var(--border);
+            font-size: 12px;
+        }
+        
+        .map-mini-row:last-child {
+            border-bottom: none;
+        }
+        
+        .d-row {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 13px 0;
+            border-bottom: 1px solid var(--border);
+        }
+        
+        .d-row:last-child {
+            border-bottom: none;
+        }
+        
+        .d-rank {
+            width: 26px;
+            height: 26px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 11px;
+            font-weight: 600;
+            flex-shrink: 0;
+            border: 1.5px solid;
+        }
+        
+        .r1 {
+            border-color: #f5a623;
+            color: #f5a623;
+            background: rgba(245, 166, 35, 0.1);
+        }
+        
+        .r2 {
+            border-color: #9ca3af;
+            color: #9ca3af;
+            background: rgba(156, 163, 175, 0.1);
+        }
+        
+        .r3 {
+            border-color: #c084fc;
+            color: #c084fc;
+            background: rgba(192, 132, 252, 0.1);
+        }
+        
+        .rn {
+            border-color: var(--border2);
+            color: var(--t3);
+        }
+        
+        .d-avatar {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: var(--blue3);
+            border: 1.5px solid var(--blue);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Syne', sans-serif;
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--blue2);
+            flex-shrink: 0;
+        }
+        
+        .d-info {
+            flex: 1;
+            min-width: 0;
+        }
+        
+        .d-name {
+            font-size: 13px;
+            font-weight: 500;
+            color: var(--t1);
+        }
+        
+        .d-sub {
+            font-size: 11px;
+            color: var(--t3);
+            margin-top: 1px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        
+        .d-score-row {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .d-bar-bg {
+            width: 90px;
+            height: 4px;
+            background: var(--s3);
+            border-radius: 2px;
+            overflow: hidden;
+        }
+        
+        .d-bar {
+            height: 100%;
+            border-radius: 2px;
+            transition: width 0.5s;
+        }
+        
+        .d-score {
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 14px;
+            font-weight: 600;
+            min-width: 30px;
+            text-align: right;
+        }
+        
+        .d-fine-badge {
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 10px;
+            color: var(--red);
+            background: rgba(240, 78, 78, 0.1);
+            border: 1px solid rgba(240, 78, 78, 0.15);
+            padding: 2px 7px;
+            border-radius: 5px;
+        }
+        
+        .podium {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 14px;
+            margin-bottom: 20px;
+        }
+        
+        .podium-card {
+            border-radius: 12px;
+            padding: 24px 18px 20px;
+            text-align: center;
+            border: 1px solid var(--border);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .podium-card.p1 {
+            background: linear-gradient(135deg, rgba(245, 166, 35, 0.1), rgba(245, 166, 35, 0.03));
+            border-color: rgba(245, 166, 35, 0.3);
+        }
+        
+        .podium-card.p2 {
+            background: linear-gradient(135deg, rgba(156, 163, 175, 0.08), transparent);
+            border-color: rgba(156, 163, 175, 0.2);
+        }
+        
+        .podium-card.p3 {
+            background: linear-gradient(135deg, rgba(192, 132, 252, 0.08), transparent);
+            border-color: rgba(192, 132, 252, 0.2);
+        }
+        
+        .p-rank {
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 10px;
+            color: var(--t3);
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            margin-bottom: 10px;
+        }
+        
+        .p-trophy {
+            margin-bottom: 8px;
+            display: flex;
+            justify-content: center;
+        }
+        
+        .p-name {
+            font-family: 'Syne', sans-serif;
+            font-size: 15px;
+            font-weight: 700;
+            color: var(--t1);
+            margin-bottom: 3px;
+        }
+        
+        .p-plate {
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 11px;
+            color: var(--t3);
+            margin-bottom: 12px;
+        }
+        
+        .p-score {
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 32px;
+            font-weight: 600;
+        }
+        
+        .p1 .p-score {
+            color: #f5a623;
+        }
+        
+        .p2 .p-score {
+            color: #9ca3af;
+        }
+        
+        .p3 .p-score {
+            color: #c084fc;
+        }
+        
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+            margin-bottom: 12px;
+        }
+        
+        .form-label {
+            font-size: 11px;
+            font-weight: 500;
+            color: var(--t3);
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+        }
+        
+        .form-input {
+            background: var(--s2);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            color: var(--t1);
+            font-family: 'DM Sans', sans-serif;
+            font-size: 13px;
+            padding: 9px 12px;
+            outline: none;
+            transition: border 0.15s;
+        }
+        
+        .form-input:focus {
+            border-color: var(--blue);
+        }
+        
+        .form-input::placeholder {
+            color: var(--t3);
+        }
+        
+        .form-grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+        
+        .btn-primary {
+            background: var(--blue);
+            color: #fff;
+            border: none;
+            border-radius: 8px;
+            padding: 10px 20px;
+            font-family: 'DM Sans', sans-serif;
+            font-size: 13px;
+            font-weight: 500;
+            cursor: pointer;
+            width: 100%;
+            margin-top: 4px;
+            transition: background 0.15s;
+        }
+        
+        .btn-primary:hover {
+            background: var(--blue2);
+        }
+        
+        .btn-ghost {
+            background: var(--s2);
+            color: var(--t2);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 9px 16px;
+            font-family: 'DM Sans', sans-serif;
+            font-size: 12px;
+            cursor: pointer;
+            transition: all 0.15s;
+            width: 100%;
+            margin-top: 4px;
+        }
+        
+        .btn-ghost:hover {
+            border-color: var(--border2);
+            color: var(--t1);
+        }
+        
+        .btn-del {
+            background: none;
+            border: 1px solid var(--border);
+            color: var(--t3);
+            border-radius: 6px;
+            padding: 4px 10px;
+            font-size: 11px;
+            cursor: pointer;
+            font-family: 'DM Sans', sans-serif;
+            transition: all 0.15s;
+        }
+        
+        .btn-del:hover {
+            border-color: var(--red);
+            color: var(--red);
+            background: rgba(240, 78, 78, 0.06);
+        }
+        
+        .msg-ok {
+            font-size: 12px;
+            color: var(--green);
+            margin-top: 8px;
+            padding: 8px 12px;
+            background: rgba(15, 184, 122, 0.08);
+            border-left: 2px solid var(--green);
+            border-radius: 0 6px 6px 0;
+        }
+        
+        .msg-err {
+            font-size: 12px;
+            color: var(--red);
+            margin-top: 8px;
+            padding: 8px 12px;
+            background: rgba(240, 78, 78, 0.08);
+            border-left: 2px solid var(--red);
+            border-radius: 0 6px 6px 0;
+        }
+        
+        .tbl {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 13px;
+        }
+        
+        .tbl th {
+            text-align: left;
+            padding: 10px 12px;
+            font-size: 10px;
+            font-weight: 600;
+            color: var(--t3);
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            border-bottom: 1px solid var(--border);
+        }
+        
+        .tbl td {
+            padding: 12px;
+            border-bottom: 1px solid var(--border);
+            color: var(--t1);
+        }
+        
+        .tbl tr:last-child td {
+            border-bottom: none;
+        }
+        
+        .tbl tr:hover td {
+            background: var(--s2);
+        }
+        
+        .mono {
+            font-family: 'IBM Plex Mono', monospace;
+        }
+        
+        .fine-row {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 13px;
+            background: var(--s2);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            margin-bottom: 10px;
+        }
+        
+        .fine-row label {
+            flex: 1;
+            font-size: 13px;
+            color: var(--t2);
+        }
+        
+        .fine-input {
+            width: 90px;
+            background: var(--s1);
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            color: var(--t1);
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 13px;
+            font-weight: 600;
+            padding: 6px 10px;
+            text-align: center;
+            outline: none;
+        }
+        
+        .fine-input:focus {
+            border-color: var(--blue);
+        }
+        
+        .fine-unit {
+            font-size: 11px;
+            color: var(--t3);
+        }
+        
+        .btn-save {
+            background: var(--blue);
+            color: #fff;
+            border: none;
+            border-radius: 7px;
+            padding: 8px 16px;
+            font-size: 12px;
+            font-weight: 500;
+            cursor: pointer;
+            font-family: 'DM Sans', sans-serif;
+        }
+        
+        .sys-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 11px 14px;
+            background: var(--s2);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            margin-bottom: 8px;
+            font-size: 13px;
+        }
+        
+        .sys-row-label {
+            color: var(--t2);
+        }
+        
+        .sys-row-val {
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 12px;
+            font-weight: 500;
+        }
+        
+        .ok {
+            color: var(--green);
+        }
+        
+        .bad {
+            color: var(--red);
+        }
+        
+        .empty {
+            text-align: center;
+            padding: 36px 20px;
+            color: var(--t3);
+        }
+        
+        .empty-icon {
+            margin-bottom: 8px;
+            opacity: 0.4;
+            display: flex;
+            justify-content: center;
+        }
+        
+        .empty p {
+            font-size: 13px;
+        }
+        
+        .info-box {
+            background: rgba(59, 127, 255, 0.08);
+            border: 1px solid rgba(59, 127, 255, 0.15);
+            border-radius: 8px;
+            padding: 12px 14px;
+            font-size: 12px;
+            color: var(--blue2);
+            margin-top: 12px;
+            line-height: 1.5;
+        }
+        
+        .icon-sm {
+            display: inline-flex;
+            align-items: center;
+            opacity: 0.5;
+            margin-right: 3px;
+            vertical-align: middle;
+        }
+        
+        .geo-zone-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: var(--blue);
+            flex-shrink: 0;
+            box-shadow: 0 0 0 3px rgba(59, 127, 255, 0.15);
+        }
+        /* ========== RESPONSIVE BREAKPOINTS ========== */
+        
+        @media (max-width: 1200px) {
+            .metrics {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 12px;
+            }
+            .g2,
+            .g3 {
+                grid-template-columns: 1fr;
+                gap: 12px;
+            }
+            .podium {
+                grid-template-columns: 1fr;
+                gap: 12px;
+                max-width: 400px;
+                margin-left: auto;
+                margin-right: auto;
+            }
+        }
+        /* Sidebar stays visible on all devices - NOT collapsible */
+        
+        @media (max-width: 992px) {
+            /* Sidebar remains visible - no transform */
+            .sidebar {
+                transform: none;
+                width: 180px;
+            }
+            .main {
+                margin-left: 180px;
+            }
+            /* Hide mobile menu toggle since sidebar is always visible */
+            .mobile-menu-toggle {
+                display: none;
+            }
+            .topbar-title {
+                display: block;
+            }
+            .topbar-right {
+                width: auto;
+                justify-content: flex-end;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .metrics {
+                grid-template-columns: 1fr;
+                gap: 10px;
+            }
+            .metric-val {
+                font-size: 28px;
+            }
+            .page {
+                padding: 16px;
+            }
+            .topbar {
+                padding: 0 16px;
+            }
+            .card-body {
+                padding: 0 12px;
+            }
+            .v-row,
+            .d-row,
+            .a-row {
+                flex-wrap: wrap;
+                gap: 8px;
+            }
+            .v-info {
+                flex: 1 1 100%;
+                margin-left: 0;
+            }
+            .v-speed {
+                text-align: left;
+            }
+            .plate-badge {
+                min-width: auto;
+                font-size: 10px;
+                padding: 2px 6px;
+            }
+            .g2 .card:first-child .card-body {
+                overflow-x: auto;
+            }
+            .tbl {
+                display: block;
+                overflow-x: auto;
+                white-space: nowrap;
+            }
+            .d-score-row {
+                flex-wrap: wrap;
+            }
+            .form-grid-2 {
+                grid-template-columns: 1fr;
+                gap: 10px;
+            }
+            .fine-row {
+                flex-wrap: wrap;
+            }
+            .fine-row label {
+                flex: 1 1 100%;
+            }
+            #map,
+            #trip-map,
+            #geo-map {
+                height: 300px;
+            }
+            .sys-row {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 4px;
+            }
+            /* Sidebar becomes narrower on very small screens */
+            .sidebar {
+                width: 160px;
+            }
+            .main {
+                margin-left: 160px;
+            }
+            .logo-wordmark {
+                font-size: 14px;
+            }
+            .logo-sub {
+                font-size: 8px;
+                padding-left: 35px;
+            }
+            .nav-item {
+                padding: 8px 8px;
+                font-size: 11px;
+            }
+            .nav-section {
+                font-size: 8px;
+                padding: 10px 8px 4px;
+            }
+        }
+        
+        @media (max-width: 580px) {
+            /* For very small phones, make sidebar even narrower */
+            .sidebar {
+                width: 130px;
+            }
+            .main {
+                margin-left: 130px;
+            }
+            .logo-wordmark {
+                font-size: 12px;
+            }
+            .logo-icon {
+                width: 24px;
+                height: 24px;
+            }
+            .logo-icon svg {
+                width: 14px;
+                height: 14px;
+            }
+            .logo-sub {
+                display: none;
+            }
+            .nav-item span {
+                display: none;
+            }
+            .nav-item {
+                justify-content: center;
+                padding: 12px 8px;
+            }
+            .nav-item svg {
+                width: 18px;
+                height: 18px;
+            }
+            .srv-status span {
+                display: none;
+            }
+            .sidebar-foot {
+                padding: 14px 8px;
+                text-align: center;
+            }
+            .srv-dot {
+                margin: 0 auto;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .metric {
+                padding: 14px;
+            }
+            .metric-val {
+                font-size: 24px;
+            }
+            .p-name {
+                font-size: 13px;
+            }
+            .p-score {
+                font-size: 24px;
+            }
+            .clock {
+                font-size: 11px;
+            }
+            .live-pill {
+                padding: 2px 8px;
+                font-size: 10px;
+            }
+            .btn-primary,
+            .btn-ghost {
+                padding: 8px 12px;
+                font-size: 12px;
+            }
+            .srv-banner {
+                padding: 8px 16px;
+                font-size: 10px;
+            }
+            /* Better touch targets */
+            .nav-item,
+            .v-row,
+            .d-row,
+            .a-row,
+            button,
+            .btn-del,
+            .btn-primary,
+            .btn-ghost {
+                min-height: 44px;
+            }
+            input,
+            select,
+            button {
+                font-size: 16px;
+            }
+        }
+        
+        @media (min-width: 769px) and (max-width: 1024px) {
+            .metrics {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .g3 {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .sidebar {
+                width: 180px;
+            }
+            .main {
+                margin-left: 180px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="sidebar">
+        <div class="logo">
+            <div class="logo-mark">
+                <div class="logo-icon">
+                    <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
+                    <path d="M3 9L9 3L15 9" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M5 15L9 11L13 15" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                </div>
+                <span class="logo-wordmark">Manyanga<span>OS</span></span>
+            </div>
+            <div class="logo-sub">Nairobi Express SACCO</div>
+        </div>
+        <div class="nav">
+            <div class="nav-section">Main</div>
+            <div class="nav-item active" onclick="showPage('dashboard',this)">
+                <svg width="15" height="15" viewBox="0 0 15 15" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><rect x="1" y="1" width="5" height="5" rx="1.5"/><rect x="9" y="1" width="5" height="5" rx="1.5"/><rect x="1" y="9" width="5" height="5" rx="1.5"/><rect x="9" y="9" width="5" height="5" rx="1.5"/></svg>                Dashboard
+            </div>
+            <div class="nav-item" onclick="showPage('livemap',this)">
+                <svg width="15" height="15" viewBox="0 0 15 15" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M7.5 1C5.015 1 3 3.015 3 5.5c0 3.375 4.5 8.5 4.5 8.5s4.5-5.125 4.5-8.5C12 3.015 9.985 1 7.5 1z"/><circle cx="7.5" cy="5.5" r="1.5"/></svg>                Live Map
+            </div>
+            <div class="nav-item" onclick="showPage('alerts',this)">
+                <svg width="15" height="15" viewBox="0 0 15 15" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M7.5 1.5L13 12.5H2L7.5 1.5z"/><path d="M7.5 6v3M7.5 10.5v.5"/></svg> Alerts
+            </div>
+            <div class="nav-section">Fleet</div>
+            <div class="nav-item" onclick="showPage('vehicles',this)">
+                <svg width="15" height="15" viewBox="0 0 15 15" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><rect x="1" y="5" width="13" height="7" rx="1.5"/><path d="M1 8h13M4 12v2M11 12v2"/><path d="M3 5L5 2h5l2 3"/></svg>                Vehicles
+            </div>
+            <div class="nav-item" onclick="showPage('drivers',this)">
+                <svg width="15" height="15" viewBox="0 0 15 15" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="7.5" cy="4.5" r="2.5"/><path d="M2 13c0-3.038 2.462-5.5 5.5-5.5S13 9.962 13 13"/></svg> Drivers
+            </div>
+            <div class="nav-section">Reports</div>
+            <div class="nav-item" onclick="showPage('trips',this)">
+                <svg width="15" height="15" viewBox="0 0 15 15" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M1.5 7.5h9M7 4l3.5 3.5L7 11"/><circle cx="3.5" cy="7.5" r="1.5" fill="currentColor" stroke="none"/></svg>                Trip History
+            </div>
+            <div class="nav-item" onclick="showPage('geofences',this)">
+                <svg width="15" height="15" viewBox="0 0 15 15" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="7.5" cy="7.5" r="5"/><circle cx="7.5" cy="7.5" r="1.5" fill="currentColor" stroke="none"/><path d="M7.5 1v2M7.5 12v2M1 7.5h2M12 7.5h2"/></svg>                Geofences
+            </div>
+            <div class="nav-item" onclick="showPage('leaderboard',this)">
+                <svg width="15" height="15" viewBox="0 0 15 15" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M7.5 1l1.545 3.13 3.455.502-2.5 2.436.59 3.442L7.5 8.885l-3.09 1.625.59-3.442L2.5 4.632l3.455-.502L7.5 1z"/></svg>                Leaderboard
+            </div>
+            <div class="nav-item" onclick="showPage('fines',this)">
+                <svg width="15" height="15" viewBox="0 0 15 15" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="7.5" cy="7.5" r="6"/><path d="M7.5 4v1.5M7.5 9.5V11M5.5 6a2 2 0 013.5 1.333c0 .667-.5 1.167-1.5 1.667"/></svg>                Fines
+            </div>
+            <div class="nav-item" onclick="showPage('settings',this)">
+                <svg width="15" height="15" viewBox="0 0 15 15" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="7.5" cy="7.5" r="2"/><path d="M7.5 1v2M7.5 12v2M1 7.5h2M12 7.5h2M3.05 3.05l1.414 1.414M10.536 10.536l1.414 1.414M3.05 11.95l1.414-1.414M10.536 4.464l1.414-1.414"/></svg>                Settings
+            </div>
+        </div>
+        <div class="sidebar-foot">
+            <div class="srv-status">
+                <div class="srv-dot" id="srv-dot"></div>
+                <span id="srv-text">Connecting...</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="main">
+        <div class="topbar">
+            <div class="topbar-title" id="page-label">Dashboard</div>
+            <div class="topbar-right">
+                <div class="live-pill">
+                    <div class="live-dot"></div>LIVE</div>
+                <div class="clock" id="clock">--:--:--</div>
+            </div>
+        </div>
+        <div class="srv-banner" id="srv-banner">
+            <svg width="13" height="13" viewBox="0 0 15 15" fill="none" stroke="currentColor" stroke-width="1.5" style="vertical-align:middle;margin-right:6px;"><path d="M7.5 1.5L13 12.5H2L7.5 1.5z"/><path d="M7.5 6v3M7.5 10.5v.5"/></svg> Server offline
+            — run: python -m uvicorn main:app --reload --port 8001
+        </div>
+
+        <!-- DASHBOARD -->
+        <div id="page-dashboard" class="page active">
+            <div class="metrics">
+                <div class="metric m-blue">
+                    <div class="metric-label">Total vehicles</div>
+                    <div class="metric-val" id="m-total">-</div>
+                    <div class="metric-sub">Active in fleet</div>
+                    <div class="metric-icon"><svg width="48" height="48" viewBox="0 0 48 48" fill="none" stroke="white" stroke-width="2"><rect x="4" y="16" width="40" height="22" rx="4"/><path d="M4 24h40M12 38v4M36 38v4"/><path d="M10 16L15 8h18l5 8"/></svg></div>
+                </div>
+                <div class="metric m-red">
+                    <div class="metric-label">Speeding now</div>
+                    <div class="metric-val" id="m-speeding">-</div>
+                    <div class="metric-sub">Above 80 km/h</div>
+                </div>
+                <div class="metric m-green">
+                    <div class="metric-label">Moving</div>
+                    <div class="metric-val" id="m-moving">-</div>
+                    <div class="metric-sub">On route</div>
+                </div>
+                <div class="metric m-amber">
+                    <div class="metric-label">Fines today</div>
+                    <div class="metric-val" id="m-fines" style="font-size:22px;padding-top:6px;">KES 0</div>
+                    <div class="metric-sub">Accumulated</div>
+                </div>
+            </div>
+            <div class="g2">
+                <div class="card">
+                    <div class="card-head">
+                        <div class="card-title">Live vehicle status</div><span class="cb-blue" id="v-badge">Loading...</span></div>
+                    <div class="card-body">
+                        <div class="search-row">
+                            <input class="s-input" type="text" placeholder="Search plate or driver..." id="v-search" oninput="filterVehicles()">
+                            <select class="s-select" id="v-filter" onchange="filterVehicles()">
+                            <option value="all">All status</option>
+                            <option value="moving">Moving</option>
+                            <option value="speeding">Speeding</option>
+                            <option value="parked">Parked</option>
+                        </select>
+                        </div>
+                        <div id="v-list">
+                            <div class="empty">
+                                <p>Loading...</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-head">
+                        <div class="card-title">Active alerts</div><span class="cb-red" id="a-badge">0 alerts</span></div>
+                    <div class="card-body" id="a-list">
+                        <div class="empty">
+                            <p>Loading...</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- LIVE MAP -->
+        <div id="page-livemap" class="page">
+            <div class="ph">
+                <div class="ph-title">Live Map</div>
+                <div class="ph-sub">Real-time vehicle positions across Nairobi</div>
+            </div>
+            <div class="card gf">
+                <div class="card-head">
+                    <div class="card-title">Nairobi — Live tracking</div><span class="cb-green">Auto-updating every 10s</span></div>
+                <div id="map"></div>
+            </div>
+            <div class="g3">
+                <div class="card">
+                    <div class="card-head">
+                        <div class="card-title">Moving</div>
+                    </div>
+                    <div class="card-body" id="ml-moving" style="padding-bottom:8px;"></div>
+                </div>
+                <div class="card">
+                    <div class="card-head">
+                        <div class="card-title">Speeding</div>
+                    </div>
+                    <div class="card-body" id="ml-speeding" style="padding-bottom:8px;"></div>
+                </div>
+                <div class="card">
+                    <div class="card-head">
+                        <div class="card-title">Parked</div>
+                    </div>
+                    <div class="card-body" id="ml-parked" style="padding-bottom:8px;"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ALERTS -->
+        <div id="page-alerts" class="page">
+            <div class="ph">
+                <div class="ph-title">Alerts</div>
+                <div class="ph-sub">All active speeding violations</div>
+            </div>
+            <div class="card">
+                <div class="card-head">
+                    <div class="card-title">All violations</div><span class="cb-red" id="alerts-badge">Loading...</span></div>
+                <div class="card-body" id="alerts-list" style="padding-bottom:12px;"></div>
+            </div>
+        </div>
+
+        <!-- VEHICLES -->
+        <div id="page-vehicles" class="page">
+            <div class="ph">
+                <div class="ph-title">Vehicles</div>
+                <div class="ph-sub">Add and manage fleet vehicles</div>
+            </div>
+            <div class="g2">
+                <div class="card">
+                    <div class="card-head">
+                        <div class="card-title">Add new vehicle</div>
+                    </div>
+                    <div class="card-body" style="padding-top:16px;padding-bottom:16px;">
+                        <div class="form-grid-2">
+                            <div class="form-group"><label class="form-label">Plate number</label><input class="form-input" id="vp" placeholder="KCA 001B"></div>
+                            <div class="form-group"><label class="form-label">Driver name</label><input class="form-input" id="vd" placeholder="James Mwangi"></div>
+                        </div>
+                        <div class="form-group"><label class="form-label">Route</label><input class="form-input" id="vr" placeholder="Route 46 — CBD to Thika Road"></div>
+                        <button class="btn-primary" onclick="addVehicle()">Add vehicle</button>
+                        <div id="vmsg"></div>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-head">
+                        <div class="card-title">All vehicles</div><span class="cb-blue" id="vtbl-badge">Loading...</span></div>
+                    <div class="card-body" id="vtbl" style="padding-bottom:8px;overflow-x:auto;"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- DRIVERS -->
+        <div id="page-drivers" class="page">
+            <div class="ph">
+                <div class="ph-title">Drivers</div>
+                <div class="ph-sub">Manage drivers and monitor safety scores</div>
+            </div>
+            <div class="g2">
+                <div class="card">
+                    <div class="card-head">
+                        <div class="card-title">Add new driver</div>
+                    </div>
+                    <div class="card-body" style="padding-top:16px;padding-bottom:16px;">
+                        <div class="form-grid-2">
+                            <div class="form-group"><label class="form-label">Full name</label><input class="form-input" id="dn" placeholder="James Mwangi"></div>
+                            <div class="form-group"><label class="form-label">Phone</label><input class="form-input" id="dph" placeholder="+254711000001"></div>
+                            <div class="form-group"><label class="form-label">License no.</label><input class="form-input" id="dl" placeholder="DL001234"></div>
+                            <div class="form-group"><label class="form-label">Vehicle plate</label><input class="form-input" id="dp" placeholder="KCA 001B"></div>
+                        </div>
+                        <button class="btn-primary" onclick="addDriver()">Add driver</button>
+                        <div id="dmsg"></div>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-head">
+                        <div class="card-title">Safety scores</div><span class="cb-blue">Auto-calculated</span></div>
+                    <div class="card-body" id="dlist" style="padding-bottom:8px;"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- TRIP HISTORY -->
+        <div id="page-trips" class="page">
+            <div class="ph">
+                <div class="ph-title">Trip History</div>
+                <div class="ph-sub">Replay any vehicle route on the map</div>
+            </div>
+            <div class="g2" style="margin-bottom:16px;">
+                <div class="card">
+                    <div class="card-head">
+                        <div class="card-title">Select vehicle and date</div>
+                    </div>
+                    <div class="card-body" style="padding-top:16px;padding-bottom:16px;">
+                        <div class="form-group"><label class="form-label">Vehicle plate</label><select class="form-input" id="trip-plate" onchange="loadTripDates()"><option value="">Select a vehicle...</option></select></div>
+                        <div class="form-group"><label class="form-label">Date</label><select class="form-input" id="trip-date"><option value="">Select a date...</option></select></div>
+                        <button class="btn-primary" onclick="loadTripHistory()">Show trip on map</button>
+                        <div id="trip-msg" style="margin-top:8px;"></div>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-head">
+                        <div class="card-title">Trip summary</div><span class="cb-blue" id="trip-points-badge">No trip loaded</span></div>
+                    <div class="card-body" style="padding-top:12px;padding-bottom:12px;" id="trip-summary">
+                        <div class="empty">
+                            <div class="empty-icon"><svg width="32" height="32" viewBox="0 0 15 15" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round"><path d="M1.5 7.5h9M7 4l3.5 3.5L7 11"/><circle cx="3.5" cy="7.5" r="1.5"/></svg></div>
+                            <p>Select a vehicle and date to see trip details</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="card gf">
+                <div class="card-head">
+                    <div class="card-title">Route replay</div>
+                    <div style="display:flex;align-items:center;gap:8px;">
+                        <button onclick="replayTrip()" id="replay-btn" style="background:var(--blue);color:#fff;border:none;border-radius:7px;padding:6px 14px;font-size:12px;font-weight:500;cursor:pointer;font-family:'DM Sans',sans-serif;display:none;">&#9654; Replay route</button>
+                        <button onclick="clearTrip()" id="clear-btn" style="background:var(--s2);color:var(--t2);border:1px solid var(--border);border-radius:7px;padding:6px 14px;font-size:12px;cursor:pointer;font-family:'DM Sans',sans-serif;display:none;">Clear</button>
+                        <span class="cb-blue" id="replay-status" style="display:none;">Ready</span>
+                    </div>
+                </div>
+                <div id="trip-map"></div>
+            </div>
+            <div class="card">
+                <div class="card-head">
+                    <div class="card-title">Speed timeline</div><span class="cb-blue" id="timeline-badge">No data</span></div>
+                <div class="card-body" style="padding:16px;" id="speed-timeline">
+                    <div class="empty">
+                        <p>Load a trip to see the speed timeline</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- GEOFENCES -->
+        <div id="page-geofences" class="page">
+            <div class="ph">
+                <div class="ph-title">Geofencing</div>
+                <div class="ph-sub">Set any route in the world — get alerted when vehicles go off route</div>
+            </div>
+            <div class="g2" style="margin-bottom:16px;">
+                <div class="card">
+                    <div class="card-head">
+                        <div class="card-title">Create route zone</div>
+                    </div>
+                    <div class="card-body" style="padding-top:16px;padding-bottom:16px;">
+                        <div class="form-group">
+                            <label class="form-label">Zone name</label>
+                            <input class="form-input" id="geo-name" placeholder="Kisumu — Nairobi Route">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Start location</label>
+                            <input class="form-input" id="geo-start" placeholder="Kisumu, Kenya">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">End location</label>
+                            <input class="form-input" id="geo-end" placeholder="Nairobi, Kenya">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Corridor width (metres each side of route)</label>
+                            <input class="form-input" id="geo-buffer" type="number" value="500" placeholder="500">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Assign to</label>
+                            <select class="form-input" id="geo-vehicle"><option value="all">All vehicles</option></select>
+                        </div>
+                        <button class="btn-primary" id="geo-preview-btn" onclick="previewRoute()">Preview route on map</button>
+                        <div id="geo-preview-status" style="display:none;margin-top:10px;padding:10px 12px;background:var(--s2);border:1px solid var(--border);border-radius:8px;font-size:12px;color:var(--t2);"></div>
+                        <button class="btn-primary" id="geo-save-btn" onclick="saveRouteZone()" style="display:none;margin-top:8px;background:var(--green);">Save this route zone</button>
+                        <div id="geo-msg"></div>
+
+                        <div style="margin-top:16px;">
+                            <div style="font-size:11px;color:var(--t3);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:8px;">Popular routes</div>
+                            <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;">
+                                <button onclick="quickRoute('Kisumu','Nairobi','Kisumu — Nairobi')" style="padding:8px;border-radius:7px;font-size:11px;cursor:pointer;background:var(--s2);color:var(--blue2);border:1px solid var(--blue);font-family:'DM Sans',sans-serif;text-align:left;">Kisumu → Nairobi</button>
+                                <button onclick="quickRoute('Mombasa','Nairobi','Mombasa — Nairobi')" style="padding:8px;border-radius:7px;font-size:11px;cursor:pointer;background:var(--s2);color:var(--blue2);border:1px solid var(--blue);font-family:'DM Sans',sans-serif;text-align:left;">Mombasa → Nairobi</button>
+                                <button onclick="quickRoute('Nakuru','Nairobi','Nakuru — Nairobi')" style="padding:8px;border-radius:7px;font-size:11px;cursor:pointer;background:var(--s2);color:var(--blue2);border:1px solid var(--blue);font-family:'DM Sans',sans-serif;text-align:left;">Nakuru → Nairobi</button>
+                                <button onclick="quickRoute('Eldoret','Nairobi','Eldoret — Nairobi')" style="padding:8px;border-radius:7px;font-size:11px;cursor:pointer;background:var(--s2);color:var(--blue2);border:1px solid var(--blue);font-family:'DM Sans',sans-serif;text-align:left;">Eldoret → Nairobi</button>
+                                <button onclick="quickRoute('Rongai','Nairobi CBD','Rongai — CBD')" style="padding:8px;border-radius:7px;font-size:11px;cursor:pointer;background:var(--s2);color:var(--blue2);border:1px solid var(--blue);font-family:'DM Sans',sans-serif;text-align:left;">Rongai → CBD</button>
+                                <button onclick="quickRoute('Thika','Nairobi CBD','Thika — CBD')" style="padding:8px;border-radius:7px;font-size:11px;cursor:pointer;background:var(--s2);color:var(--blue2);border:1px solid var(--blue);font-family:'DM Sans',sans-serif;text-align:left;">Thika → CBD</button>
+                                <button onclick="quickRoute('Wote','Nairobi','Wote — Nairobi')" style="padding:8px;border-radius:7px;font-size:11px;cursor:pointer;background:var(--s2);color:var(--blue2);border:1px solid var(--blue);font-family:'DM Sans',sans-serif;text-align:left;">Wote → Nairobi</button>
+                                <button onclick="quickRoute('Voi','Nairobi','Voi — Nairobi')" style="padding:8px;border-radius:7px;font-size:11px;cursor:pointer;background:var(--s2);color:var(--blue2);border:1px solid var(--blue);font-family:'DM Sans',sans-serif;text-align:left;">Voi → Nairobi</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-head">
+                        <div class="card-title">Active zones</div><span class="cb-green" id="geo-badge">Loading...</span></div>
+                    <div class="card-body" id="geo-list" style="padding-bottom:8px;">
+                        <div class="empty">
+                            <p>Loading...</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-head">
+                    <div class="card-title">Route preview</div>
+                    <span class="cb-blue">Routes and vehicles shown here</span>
+                </div>
+                <div id="geo-map" style="height:450px;width:100%;"></div>
+            </div>
+        </div>
+
+        <!-- LEADERBOARD -->
+        <div id="page-leaderboard" class="page">
+            <div class="ph">
+                <div class="ph-title">Monthly Leaderboard</div>
+                <div class="ph-sub">Top 3 drivers receive an award — scores reset at midnight daily</div>
+            </div>
+            <div class="podium" id="podium"></div>
+            <div class="card">
+                <div class="card-head">
+                    <div class="card-title">Full rankings</div><span class="cb-blue">This month</span></div>
+                <div class="card-body" id="rankings" style="padding-bottom:8px;"></div>
+            </div>
+        </div>
+
+        <!-- FINES -->
+        <div id="page-fines" class="page">
+            <div class="ph">
+                <div class="ph-title">Fines</div>
+                <div class="ph-sub">Configure and track overspeed fines</div>
+            </div>
+            <div class="g2">
+                <div class="card">
+                    <div class="card-head">
+                        <div class="card-title">Fine configuration</div>
+                    </div>
+                    <div class="card-body" style="padding-top:16px;padding-bottom:16px;">
+                        <div class="fine-row"><label>Speeding fine (80–100 km/h)</label><input type="number" class="fine-input" id="fine-normal" value="100" min="0"><span class="fine-unit">KES</span></div>
+                        <div class="fine-row"><label>Severe speeding (100+ km/h)</label><input type="number" class="fine-input" id="fine-severe" value="200" min="0"><span class="fine-unit">KES</span></div>
+                        <button class="btn-save" onclick="saveFines()" style="margin-top:4px;">Save fine settings</button>
+                        <div id="fine-msg" style="margin-top:8px;font-size:12px;color:var(--green);"></div>
+                        <div class="info-box">Fines are automatically calculated from GPS updates and reset to zero at midnight each day.</div>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-head">
+                        <div class="card-title">Today's fines</div><span class="cb-red" id="total-fines-badge">Loading...</span></div>
+                    <div class="card-body" id="fines-list" style="padding-bottom:8px;"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SETTINGS -->
+        <div id="page-settings" class="page">
+            <div class="ph">
+                <div class="ph-title">Settings</div>
+                <div class="ph-sub">System configuration and status</div>
+            </div>
+            <div class="card" style="margin-bottom:16px;">
+                <div class="card-head">
+                    <div class="card-title">Color theme</div>
+                </div>
+                <div class="card-body" style="padding:16px;">
+                    <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:10px;">
+                        <div onclick="setTheme('')" id="t-dark" style="background:#0c0e14;border:2px solid var(--blue);border-radius:10px;padding:14px 8px;text-align:center;cursor:pointer;transition:all 0.2s;">
+                            <div style="width:24px;height:24px;background:#3b7fff;border-radius:50%;margin:0 auto 8px;"></div>
+                            <div style="font-size:11px;color:#e4e6f0;font-weight:500;">Dark Blue</div>
+                        </div>
+                        <div onclick="setTheme('light')" id="t-light" style="background:#f4f5f9;border:2px solid #dde0ec;border-radius:10px;padding:14px 8px;text-align:center;cursor:pointer;transition:all 0.2s;">
+                            <div style="width:24px;height:24px;background:#2563eb;border-radius:50%;margin:0 auto 8px;"></div>
+                            <div style="font-size:11px;color:#0f1117;font-weight:500;">Light</div>
+                        </div>
+                        <div onclick="setTheme('green')" id="t-green" style="background:#080e0c;border:2px solid #1e3028;border-radius:10px;padding:14px 8px;text-align:center;cursor:pointer;transition:all 0.2s;">
+                            <div style="width:24px;height:24px;background:#0fb87a;border-radius:50%;margin:0 auto 8px;"></div>
+                            <div style="font-size:11px;color:#e0f0ea;font-weight:500;">Forest</div>
+                        </div>
+                        <div onclick="setTheme('purple')" id="t-purple" style="background:#0a080e;border:2px solid #2a1f40;border-radius:10px;padding:14px 8px;text-align:center;cursor:pointer;transition:all 0.2s;">
+                            <div style="width:24px;height:24px;background:#8b5cf6;border-radius:50%;margin:0 auto 8px;"></div>
+                            <div style="font-size:11px;color:#ede4f8;font-weight:500;">Purple</div>
+                        </div>
+                        <div onclick="setTheme('red')" id="t-red" style="background:#0e0808;border:2px solid #401f1f;border-radius:10px;padding:14px 8px;text-align:center;cursor:pointer;transition:all 0.2s;">
+                            <div style="width:24px;height:24px;background:#f04e4e;border-radius:50%;margin:0 auto 8px;"></div>
+                            <div style="font-size:11px;color:#f8e4e4;font-weight:500;">Red</div>
+                        </div>
+                    </div>
+                    <div style="margin-top:10px;font-size:11px;color:var(--t3);">Theme is saved automatically and remembered next time you open ManyangaOS.</div>
+                </div>
+            </div>
+            <div class="g2">
+                <div class="card">
+                    <div class="card-head">
+                        <div class="card-title">SACCO information</div>
+                    </div>
+                    <div class="card-body" style="padding-top:16px;padding-bottom:16px;">
+                        <div class="form-group"><label class="form-label">SACCO name</label><input class="form-input" value="Nairobi Express SACCO" id="sacco-name"></div>
+                        <div class="form-group"><label class="form-label">Manager phone (SMS alerts)</label><input class="form-input" value="+254113638778" id="manager-phone"></div>
+                        <div class="form-group"><label class="form-label">Speed limit (km/h)</label><input class="form-input" type="number" value="80" id="speed-limit"></div>
+                        <button class="btn-primary" onclick="saveSettings()">Save settings</button>
+                        <div id="settings-msg"></div>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-head">
+                        <div class="card-title">System status</div>
+                    </div>
+                    <div class="card-body" style="padding-top:16px;padding-bottom:16px;">
+                        <div class="sys-row"><span class="sys-row-label">Server</span><span class="sys-row-val ok" id="sys-server">Online</span></div>
+                        <div class="sys-row"><span class="sys-row-label">SMS alerts</span><span class="sys-row-val ok">Enabled</span></div>
+                        <div class="sys-row"><span class="sys-row-label">Score reset</span><span class="sys-row-val ok">Midnight daily</span></div>
+                        <div class="sys-row"><span class="sys-row-label">Trip history</span><span class="sys-row-val ok">Recording</span></div>
+                        <div class="sys-row"><span class="sys-row-label">Geofencing</span><span class="sys-row-val ok">Active</span></div>
+                        <div class="sys-row"><span class="sys-row-label">Last refresh</span><span class="sys-row-val" id="sys-refresh" style="color:var(--t2);">-</span></div>
+                        <button class="btn-ghost" onclick="manualReset()" style="margin-top:8px;">Reset all scores now</button>
+                        <div id="reset-msg"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const API = 'http://127.0.0.1:8001';
+        let map, markers = {},
+            allVehicles = [];
+        let fineNormal = parseInt(localStorage.getItem('fn') || '100');
+        let fineSevere = parseInt(localStorage.getItem('fs') || '200');
+        document.getElementById('fine-normal').value = fineNormal;
+        document.getElementById('fine-severe').value = fineSevere;
+
+        const pageLabels = {
+            dashboard: 'Dashboard',
+            livemap: 'Live Map',
+            alerts: 'Alerts',
+            vehicles: 'Vehicles',
+            drivers: 'Drivers',
+            trips: 'Trip History',
+            geofences: 'Geofences',
+            leaderboard: 'Leaderboard',
+            fines: 'Fines',
+            settings: 'Settings'
+        };
+        const PHONE_ICON = `<svg class="icon-sm" width="11" height="11" viewBox="0 0 15 15" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M2 2.5c0 6.627 4.373 11 11 11l.5-2.5-2.5-1-1 1.5C8 11 4 7 3.5 5L5 4 4 1.5 2 2z"/></svg>`;
+        const LICENSE_ICON = `<svg class="icon-sm" width="11" height="11" viewBox="0 0 15 15" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><rect x="1" y="3" width="13" height="9" rx="1.5"/><path d="M4 7h3M4 9.5h2M10 6.5a1.5 1.5 0 110 3 1.5 1.5 0 010-3z"/></svg>`;
+        const STAR_ICON = (color) => `<svg width="13" height="13" viewBox="0 0 15 15" fill="none" stroke="${color}" stroke-width="1.5" stroke-linecap="round" style="vertical-align:middle;margin-left:4px;"><path d="M7.5 1l1.545 3.13 3.455.502-2.5 2.436.59 3.442L7.5 8.885l-3.09 1.625.59-3.442L2.5 4.632l3.455-.502L7.5 1z"/></svg>`;
+        const EMPTY_CHECK = `<div class="empty-icon"><svg width="32" height="32" viewBox="0 0 15 15" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round"><circle cx="7.5" cy="7.5" r="6"/><path d="M4.5 7.5l2 2 4-4"/></svg></div>`;
+        const EMPTY_SEARCH = `<div class="empty-icon"><svg width="32" height="32" viewBox="0 0 15 15" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round"><circle cx="6" cy="6" r="4.5"/><path d="M10 10l3 3"/></svg></div>`;
+        const EMPTY_BUS = `<div class="empty-icon"><svg width="32" height="32" viewBox="0 0 15 15" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round"><rect x="1" y="4" width="13" height="8" rx="1.5"/><path d="M1 7h13M4 12v2M11 12v2M3 4L4.5 2h6L12 4"/></svg></div>`;
+        const EMPTY_TRIP = `<div class="empty-icon"><svg width="32" height="32" viewBox="0 0 15 15" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round"><path d="M1.5 7.5h9M7 4l3.5 3.5L7 11"/><circle cx="3.5" cy="7.5" r="1.5"/></svg></div>`;
+        const EMPTY_GEO = `<div class="empty-icon"><svg width="32" height="32" viewBox="0 0 15 15" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round"><circle cx="7.5" cy="7.5" r="5"/><circle cx="7.5" cy="7.5" r="1.5"/><path d="M7.5 1v2M7.5 12v2M1 7.5h2M12 7.5h2"/></svg></div>`;
+        const TROPHY_GOLD = `<svg width="36" height="36" viewBox="0 0 15 15" fill="none" stroke="#f5a623" stroke-width="1.3" stroke-linecap="round"><path d="M7.5 1l1.545 3.13 3.455.502-2.5 2.436.59 3.442L7.5 8.885l-3.09 1.625.59-3.442L2.5 4.632l3.455-.502L7.5 1z"/></svg>`;
+        const TROPHY_SILVER = `<svg width="36" height="36" viewBox="0 0 15 15" fill="none" stroke="#9ca3af" stroke-width="1.3" stroke-linecap="round"><path d="M7.5 1l1.545 3.13 3.455.502-2.5 2.436.59 3.442L7.5 8.885l-3.09 1.625.59-3.442L2.5 4.632l3.455-.502L7.5 1z"/></svg>`;
+        const TROPHY_BRONZE = `<svg width="36" height="36" viewBox="0 0 15 15" fill="none" stroke="#c084fc" stroke-width="1.3" stroke-linecap="round"><path d="M7.5 1l1.545 3.13 3.455.502-2.5 2.436.59 3.442L7.5 8.885l-3.09 1.625.59-3.442L2.5 4.632l3.455-.502L7.5 1z"/></svg>`;
+        const MAP_STYLES = [{
+            elementType: 'geometry',
+            stylers: [{
+                color: '#1a1d27'
+            }]
+        }, {
+            elementType: 'labels.text.fill',
+            stylers: [{
+                color: '#8288a4'
+            }]
+        }, {
+            elementType: 'labels.text.stroke',
+            stylers: [{
+                color: '#13151c'
+            }]
+        }, {
+            featureType: 'road',
+            elementType: 'geometry',
+            stylers: [{
+                color: '#252838'
+            }]
+        }, {
+            featureType: 'road.arterial',
+            elementType: 'geometry',
+            stylers: [{
+                color: '#2e3248'
+            }]
+        }, {
+            featureType: 'road.highway',
+            elementType: 'geometry',
+            stylers: [{
+                color: '#383d5c'
+            }]
+        }, {
+            featureType: 'water',
+            elementType: 'geometry',
+            stylers: [{
+                color: '#0c0e14'
+            }]
+        }, {
+            featureType: 'poi',
+            stylers: [{
+                visibility: 'off'
+            }]
+        }, {
+            featureType: 'transit',
+            stylers: [{
+                visibility: 'off'
+            }]
+        }];
+
+        function showPage(id, el) {
+            document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+            document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+            document.getElementById('page-' + id).classList.add('active');
+            if (el) el.classList.add('active');
+            document.getElementById('page-label').textContent = pageLabels[id] || id;
+            if (id === 'livemap' && map) google.maps.event.trigger(map, 'resize');
+            if (id === 'drivers') loadDrivers();
+            if (id === 'vehicles') loadVehiclesTable();
+            if (id === 'leaderboard') loadLeaderboard();
+            if (id === 'fines') loadFines();
+            if (id === 'alerts') loadAlertsPage();
+            if (id === 'trips') {
+                initTripMap();
+                loadTripVehicles();
+            }
+            if (id === 'geofences') {
+                initGeoMap();
+                loadGeofences();
+                loadGeoVehicles();
+            }
+        }
+
+        function initMap() {
+            map = new google.maps.Map(document.getElementById('map'), {
+                center: {
+                    lat: -1.2921,
+                    lng: 36.8219
+                },
+                zoom: 13,
+                mapTypeControl: false,
+                streetViewControl: false,
+                styles: MAP_STYLES
+            });
+        }
+
+        function setServerStatus(online) {
+            document.getElementById('srv-banner').style.display = online ? 'none' : 'block';
+            document.getElementById('srv-dot').className = 'srv-dot' + (online ? '' : ' off');
+            document.getElementById('srv-text').textContent = online ? 'Server online' : 'Server offline';
+            document.getElementById('sys-server').textContent = online ? 'Online' : 'Offline';
+            document.getElementById('sys-server').className = 'sys-row-val ' + (online ? 'ok' : 'bad');
+        }
+
+        function getPulse(status, speed) {
+            if (speed > 80) return 'pd-bad';
+            if (status === 'moving') return 'pd-go';
+            if (status === 'parked') return 'pd-prk';
+            return 'pd-unk';
+        }
+
+        function getPill(status, speed) {
+            if (speed > 80) return '<span class="s-pill sp-speed">Speeding</span>';
+            if (status === 'moving') return '<span class="s-pill sp-moving">Moving</span>';
+            if (status === 'parked') return '<span class="s-pill sp-parked">Parked</span>';
+            return '<span class="s-pill sp-unknown">Unknown</span>';
+        }
+
+        function filterVehicles() {
+            const q = document.getElementById('v-search').value.toLowerCase();
+            const f = document.getElementById('v-filter').value;
+            const filtered = allVehicles.filter(v => {
+                const mq = v.plate.toLowerCase().includes(q) || v.driver.toLowerCase().includes(q);
+                const mf = f === 'all' || (f === 'speeding' && v.speed > 80) || (f === 'moving' && v.status === 'moving' && v.speed <= 80) || (f === 'parked' && v.status === 'parked');
+                return mq && mf;
+            });
+            renderVehicles(filtered);
+        }
+
+        function renderVehicles(vehicles) {
+            if (!vehicles.length) {
+                document.getElementById('v-list').innerHTML = `<div class="empty">${EMPTY_SEARCH}<p>No vehicles match</p></div>`;
+                return;
+            }
+            document.getElementById('v-list').innerHTML = vehicles.map(v => `
+    <div class="v-row">
+        <div class="pulse ${getPulse(v.status,v.speed)}"></div>
+        <span class="plate-badge">${v.plate}</span>
+        <div class="v-info"><div class="v-driver">${v.driver}</div><div class="v-route">${v.route}</div></div>
+        <span class="v-speed ${v.speed>80?'spd-bad':'spd-ok'}">${v.speed} <small style="font-size:10px;opacity:0.6">km/h</small></span>
+        ${getPill(v.status,v.speed)}
+    </div>`).join('');
+        }
+
+        function updateMarkers(vehicles) {
+            vehicles.forEach(v => {
+                const lat = v.location.lat,
+                    lng = v.location.lng;
+                if (!lat && !lng) return;
+                const color = v.speed > 80 ? 'red' : v.status === 'moving' ? 'green' : 'orange';
+                if (markers[v.plate]) {
+                    markers[v.plate].setPosition({
+                        lat,
+                        lng
+                    });
+                    markers[v.plate].setIcon(`http://maps.google.com/mapfiles/ms/icons/${color}-dot.png`);
+                } else {
+                    markers[v.plate] = new google.maps.Marker({
+                        position: {
+                            lat,
+                            lng
+                        },
+                        map,
+                        title: v.plate,
+                        icon: `http://maps.google.com/mapfiles/ms/icons/${color}-dot.png`,
+                        label: {
+                            text: v.plate,
+                            fontSize: '10px',
+                            fontWeight: 'bold',
+                            color: '#fff'
+                        }
+                    });
+                    const iw = new google.maps.InfoWindow({
+                        content: `<div style="font-family:'DM Sans',sans-serif;padding:8px;background:#13151c;color:#e4e6f0;border-radius:8px;min-width:160px;"><div style="font-family:'IBM Plex Mono',monospace;font-weight:600;font-size:14px;margin-bottom:6px;">${v.plate}</div><div style="font-size:12px;color:#8288a4;margin-bottom:2px;">${v.driver}</div><div style="font-size:12px;color:#8288a4;margin-bottom:6px;">${v.route}</div><div style="font-family:'IBM Plex Mono',monospace;font-weight:600;color:${v.speed>80?'#f04e4e':'#0fb87a'};">${v.speed} km/h</div></div>`
+                    });
+                    markers[v.plate].addListener('click', () => iw.open(map, markers[v.plate]));
+                }
+            });
+        }
+
+        async function loadData() {
+            try {
+                const [vRes, aRes, sRes] = await Promise.all([fetch(`${API}/vehicles`), fetch(`${API}/alerts`), fetch(`${API}/summary`)]);
+                const vData = await vRes.json(),
+                    aData = await aRes.json(),
+                    sData = await sRes.json();
+                setServerStatus(true);
+                allVehicles = vData.vehicles;
+                document.getElementById('m-total').textContent = sData.total_vehicles;
+                document.getElementById('m-speeding').textContent = sData.speeding;
+                document.getElementById('m-moving').textContent = sData.moving;
+                document.getElementById('m-fines').textContent = `KES ${(sData.total_fines_today||0).toLocaleString()}`;
+                document.getElementById('v-badge').textContent = `${vData.total} vehicles`;
+                document.getElementById('a-badge').textContent = `${aData.total_alerts} alerts`;
+                document.getElementById('sys-refresh').textContent = new Date().toLocaleTimeString('en-KE');
+                filterVehicles();
+                const mini = v => `<div class="map-mini-row" onclick="flyTo('${v.plate}')" style="cursor:pointer;" onmouseover="this.style.background='var(--s3)'" onmouseout="this.style.background=''"><span class="plate-badge" style="font-size:10px;padding:2px 6px;">${v.plate}</span><span style="font-size:11px;color:var(--t2);flex:1;">${v.driver}</span><span class="mono" style="font-size:11px;">${v.speed}km/h</span><span style="font-size:10px;color:var(--blue2);margin-left:4px;">&#8594;</span></div>`;
+                const empty2 = `<div class="empty" style="padding:16px;">${EMPTY_BUS}<p>None</p></div>`;
+                if (document.getElementById('ml-moving')) document.getElementById('ml-moving').innerHTML = allVehicles.filter(v => v.status === 'moving' && v.speed <= 80).map(mini).join('') || empty2;
+                if (document.getElementById('ml-speeding')) document.getElementById('ml-speeding').innerHTML = allVehicles.filter(v => v.speed > 80).map(mini).join('') || empty2;
+                if (document.getElementById('ml-parked')) document.getElementById('ml-parked').innerHTML = allVehicles.filter(v => v.status === 'parked').map(mini).join('') || empty2;
+                const alertHTML = aData.alerts.map(a => {
+                    const fine = a.speed > 100 ? fineSevere : fineNormal;
+                    return `<div class="a-row"><div class="a-dot"></div><div class="a-info"><div class="a-plate">${a.plate}</div><div class="a-detail">${a.driver} · ${a.alert} · ${a.speed} km/h</div></div><span class="a-fine">KES ${fine.toLocaleString()}</span></div>`;
+                }).join('');
+                document.getElementById('a-list').innerHTML = alertHTML || `<div class="empty" style="padding:24px;">${EMPTY_CHECK}<p>No active alerts</p></div>`;
+                if (map) updateMarkers(allVehicles);
+            } catch (e) {
+                setServerStatus(false);
+                document.getElementById('v-list').innerHTML = '<div class="empty"><p>Cannot connect to server</p></div>';
+                document.getElementById('a-list').innerHTML = '<div class="empty"><p>Cannot connect to server</p></div>';
+            }
+        }
+
+        async function loadDrivers() {
+            try {
+                const res = await fetch(`${API}/drivers`);
+                const data = await res.json();
+                document.getElementById('dlist').innerHTML = data.drivers.map(d => {
+                            const s = d.safety_score;
+                            const c = s >= 80 ? 'var(--green)' : s >= 60 ? 'var(--amber)' : 'var(--red)';
+                            const lbl = s >= 80 ? 'Good' : s >= 60 ? 'Warning' : 'Poor';
+                            return `<div class="d-row"><div class="d-avatar">${d.name.charAt(0)}</div><div class="d-info"><div class="d-name">${d.name}</div><div class="d-sub">${PHONE_ICON} ${d.phone} &nbsp;·&nbsp; ${LICENSE_ICON} ${d.license} &nbsp;·&nbsp; ${d.vehicle_plate}</div></div><div class="d-score-row"><div class="d-bar-bg"><div class="d-bar" style="width:${s}%;background:${c};"></div></div><div class="d-score" style="color:${c};">${s}</div><span class="s-pill" style="background:${c}18;color:${c};">${lbl}</span></div>${(d.fines||0)>0?`<span class="d-fine-badge">KES ${d.fines.toLocaleString()}</span>`:''}<button class="btn-del" onclick="deleteDriver(${d.id},'${d.name}')">Delete</button></div>`;
+        }).join('')||`<div class="empty">${EMPTY_BUS}<p>No drivers added yet</p></div>`;
+    }catch(e){document.getElementById('dlist').innerHTML='<div class="empty"><p>Cannot connect to server</p></div>';}
+}
+
+async function loadLeaderboard(){
+    try{
+        const res=await fetch(`${API}/drivers`);const data=await res.json();
+        const sorted=data.drivers.sort((a,b)=>b.safety_score-a.safety_score);
+        const top3=sorted.slice(0,3);
+        const trophies=[TROPHY_GOLD,TROPHY_SILVER,TROPHY_BRONZE];
+        const cls=['p1','p2','p3'];const labels=['1st Place','2nd Place','3rd Place'];
+        document.getElementById('podium').innerHTML=top3.map((d,i)=>`<div class="podium-card ${cls[i]}"><div class="p-rank">${labels[i]} — Award Winner</div><div class="p-trophy">${trophies[i]}</div><div class="p-name">${d.name}</div><div class="p-plate">${d.vehicle_plate}</div><div class="p-score">${d.safety_score}</div></div>`).join('')||'<div style="grid-column:1/-1;text-align:center;color:var(--t3);padding:40px;">No drivers yet</div>';
+        const rCls=['r1','r2','r3'];const starColors=['#f5a623','#9ca3af','#c084fc'];
+        document.getElementById('rankings').innerHTML=sorted.map((d,i)=>{
+            const s=d.safety_score;const c=s>=80?'var(--green)':s>=60?'var(--amber)':'var(--red)';
+            return`<div class="d-row"><div class="d-rank ${i<3?rCls[i]:'rn'}">${i+1}</div><div class="d-avatar">${d.name.charAt(0)}</div><div class="d-info"><div class="d-name">${d.name} ${i<3?STAR_ICON(starColors[i]):''}</div><div class="d-sub">${d.vehicle_plate} · ${d.phone}</div></div><div class="d-score-row"><div class="d-bar-bg"><div class="d-bar" style="width:${s}%;background:${c};"></div></div><div class="d-score" style="color:${c};">${s}</div></div>${(d.fines||0)>0?`<span class="d-fine-badge">KES ${d.fines.toLocaleString()}</span>`:`<span style="font-size:11px;color:var(--green);">No fines</span>`}</div>`;
+        }).join('')||'<div class="empty"><p>No drivers to rank</p></div>';
+    }catch(e){document.getElementById('rankings').innerHTML='<div class="empty"><p>Cannot connect to server</p></div>';}
+}
+
+async function loadFines(){
+    try{
+        const res=await fetch(`${API}/drivers`);const data=await res.json();let total=0;
+        const html=data.drivers.map(d=>{const f=d.fines||0;total+=f;return`<div class="d-row"><div class="d-avatar">${d.name.charAt(0)}</div><div class="d-info"><div class="d-name">${d.name}</div><div class="d-sub">${d.vehicle_plate} · ${d.phone}</div></div><div class="mono" style="font-size:16px;font-weight:600;color:${f>0?'var(--red)':'var(--green)'};">KES ${f.toLocaleString()}</div></div>`;}).join('')||'<div class="empty"><p>No driver data</p></div>';
+        document.getElementById('fines-list').innerHTML=html;
+        document.getElementById('total-fines-badge').textContent=`Total: KES ${total.toLocaleString()}`;
+    }catch(e){document.getElementById('fines-list').innerHTML='<div class="empty"><p>Cannot connect to server</p></div>';}
+}
+
+async function loadAlertsPage(){
+    try{
+        const res=await fetch(`${API}/alerts`);const data=await res.json();
+        document.getElementById('alerts-badge').textContent=`${data.total_alerts} active`;
+        document.getElementById('alerts-list').innerHTML=data.alerts.map(a=>{const fine=a.speed>100?fineSevere:fineNormal;return`<div class="a-row"><div class="a-dot"></div><div class="a-info"><div class="a-plate">${a.plate} — ${a.driver}</div><div class="a-detail">${a.alert} · ${a.speed} km/h · ${new Date(a.time).toLocaleTimeString('en-KE')}</div></div><span class="a-fine">KES ${fine.toLocaleString()}</span></div>`;}).join('')||`<div class="empty" style="padding:40px;">${EMPTY_CHECK}<p>No active alerts — all drivers are driving safely!</p></div>`;
+    }catch(e){document.getElementById('alerts-list').innerHTML='<div class="empty"><p>Cannot connect to server</p></div>';}
+}
+
+async function loadVehiclesTable(){
+    try{
+        const res=await fetch(`${API}/vehicles`);const data=await res.json();
+        document.getElementById('vtbl-badge').textContent=`${data.total} vehicles`;
+        document.getElementById('vtbl').innerHTML=`<table class="tbl"><thead><tr><th>Plate</th><th>Driver</th><th>Route</th><th>Speed</th><th>Status</th><th></th></tr></thead><tbody>${data.vehicles.map(v=>`<tr><td><span class="plate-badge">${v.plate}</span></td><td>${v.driver}</td><td style="color:var(--t2);font-size:12px;">${v.route}</td><td class="mono" style="color:${v.speed>80?'var(--red)':'var(--green)'};">${v.speed} km/h</td><td>${getPill(v.status,v.speed)}</td><td><button class="btn-del" onclick="deleteVehicle(${v.id},'${v.plate}')">Delete</button></td></tr>`).join('')}</tbody></table>`;
+    }catch(e){document.getElementById('vtbl').innerHTML='<div class="empty"><p>Cannot connect to server</p></div>';}
+}
+
+// ── TRIP HISTORY ──────────────────────────────────────────
+let tripMap=null,tripPolyline=null,tripMarkers=[],currentTripPoints=[],replayInterval=null;
+
+function initTripMap(){if(tripMap)return;tripMap=new google.maps.Map(document.getElementById('trip-map'),{center:{lat:-1.2921,lng:36.8219},zoom:13,mapTypeControl:false,streetViewControl:false,styles:MAP_STYLES});}
+
+async function loadTripVehicles(){
+    try{const res=await fetch(`${API}/vehicles`);const data=await res.json();const sel=document.getElementById('trip-plate');sel.innerHTML='<option value="">Select a vehicle...</option>'+data.vehicles.map(v=>`<option value="${v.plate}">${v.plate} — ${v.driver}</option>`).join('');}catch(e){}
+}
+
+async function loadTripDates(){
+    const plate=document.getElementById('trip-plate').value;if(!plate)return;
+    try{const res=await fetch(`${API}/trips/${plate}/dates`);const data=await res.json();const sel=document.getElementById('trip-date');if(!data.dates.length){sel.innerHTML='<option value="">No trips recorded yet</option>';return;}sel.innerHTML=data.dates.map(d=>`<option value="${d}">${d}</option>`).join('');}catch(e){}
+}
+
+async function loadTripHistory(){
+    const plate=document.getElementById('trip-plate').value;const date=document.getElementById('trip-date').value;const msg=document.getElementById('trip-msg');
+    if(!plate){msg.className='msg-err';msg.textContent='Please select a vehicle!';return;}
+    if(!date){msg.className='msg-err';msg.textContent='Please select a date!';return;}
+    msg.className='msg-ok';msg.textContent='Loading trip data...';
+    try{
+        const res=await fetch(`${API}/trips/${plate}?date=${date}`);const data=await res.json();
+        if(!data.points.length){msg.className='msg-err';msg.textContent='No trip data found for this date!';return;}
+        msg.textContent='';currentTripPoints=data.points;
+        document.getElementById('trip-points-badge').textContent=`${data.total_points} GPS points`;
+        initTripMap();drawTrip(data.points,plate);showTripSummary(data.points,plate,date);showSpeedTimeline(data.points);
+        document.getElementById('replay-btn').style.display='inline-block';
+        document.getElementById('clear-btn').style.display='inline-block';
+        document.getElementById('replay-status').style.display='inline-block';
+    }catch(e){msg.className='msg-err';msg.textContent='Cannot connect to server!';}
+}
+
+function drawTrip(points,plate){
+    tripMarkers.forEach(m=>m.setMap(null));tripMarkers=[];
+    if(tripPolyline)tripPolyline.setMap(null);
+    const path=points.map(p=>({lat:p.lat,lng:p.lng}));
+    tripPolyline=new google.maps.Polyline({path,geodesic:true,strokeColor:'#3b7fff',strokeOpacity:0.9,strokeWeight:3,map:tripMap});
+    const start=points[0],end=points[points.length-1];
+    const startM=new google.maps.Marker({position:{lat:start.lat,lng:start.lng},map:tripMap,title:'Trip start',icon:{path:google.maps.SymbolPath.CIRCLE,scale:10,fillColor:'#0fb87a',fillOpacity:1,strokeColor:'#fff',strokeWeight:2}});
+    const endM=new google.maps.Marker({position:{lat:end.lat,lng:end.lng},map:tripMap,title:'Trip end',icon:{path:google.maps.SymbolPath.CIRCLE,scale:10,fillColor:'#f04e4e',fillOpacity:1,strokeColor:'#fff',strokeWeight:2}});
+    const sIW=new google.maps.InfoWindow({content:`<div style="font-family:'DM Sans',sans-serif;padding:6px;color:#111;"><strong style="color:#0fb87a;">&#9654; Trip Start</strong><br><span style="font-size:12px;">${start.time} · ${start.speed} km/h</span></div>`});
+    const eIW=new google.maps.InfoWindow({content:`<div style="font-family:'DM Sans',sans-serif;padding:6px;color:#111;"><strong style="color:#f04e4e;">&#9632; Trip End</strong><br><span style="font-size:12px;">${end.time} · ${end.speed} km/h</span></div>`});
+    startM.addListener('click',()=>sIW.open(tripMap,startM));
+    endM.addListener('click',()=>eIW.open(tripMap,endM));
+    tripMarkers.push(startM,endM);
+    const bounds=new google.maps.LatLngBounds();path.forEach(p=>bounds.extend(p));
+    tripMap.fitBounds(bounds);
+    document.getElementById('replay-status').textContent='Ready';
+}
+
+function showTripSummary(points,plate,date){
+    const speeds=points.map(p=>p.speed);const maxSpeed=Math.max(...speeds);const avgSpeed=Math.round(speeds.reduce((a,b)=>a+b,0)/speeds.length);const speedingCount=points.filter(p=>p.speed>80).length;
+    document.getElementById('trip-summary').innerHTML=`<div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin-bottom:8px;"><div style="background:var(--s2);border:1px solid var(--border);border-radius:8px;padding:12px;text-align:center;"><div style="font-size:10px;color:var(--t3);text-transform:uppercase;letter-spacing:0.08em;margin-bottom:4px;">Start time</div><div style="font-family:'IBM Plex Mono',monospace;font-size:16px;font-weight:600;color:var(--green);">${points[0].time}</div></div><div style="background:var(--s2);border:1px solid var(--border);border-radius:8px;padding:12px;text-align:center;"><div style="font-size:10px;color:var(--t3);text-transform:uppercase;letter-spacing:0.08em;margin-bottom:4px;">End time</div><div style="font-family:'IBM Plex Mono',monospace;font-size:16px;font-weight:600;color:var(--red);">${points[points.length-1].time}</div></div><div style="background:var(--s2);border:1px solid var(--border);border-radius:8px;padding:12px;text-align:center;"><div style="font-size:10px;color:var(--t3);text-transform:uppercase;letter-spacing:0.08em;margin-bottom:4px;">GPS points</div><div style="font-family:'IBM Plex Mono',monospace;font-size:16px;font-weight:600;color:var(--blue2);">${points.length}</div></div><div style="background:var(--s2);border:1px solid var(--border);border-radius:8px;padding:12px;text-align:center;"><div style="font-size:10px;color:var(--t3);text-transform:uppercase;letter-spacing:0.08em;margin-bottom:4px;">Max speed</div><div style="font-family:'IBM Plex Mono',monospace;font-size:16px;font-weight:600;color:${maxSpeed>80?'var(--red)':'var(--green)'};">${maxSpeed} km/h</div></div><div style="background:var(--s2);border:1px solid var(--border);border-radius:8px;padding:12px;text-align:center;"><div style="font-size:10px;color:var(--t3);text-transform:uppercase;letter-spacing:0.08em;margin-bottom:4px;">Avg speed</div><div style="font-family:'IBM Plex Mono',monospace;font-size:16px;font-weight:600;color:var(--t1);">${avgSpeed} km/h</div></div><div style="background:var(--s2);border:1px solid var(--border);border-radius:8px;padding:12px;text-align:center;"><div style="font-size:10px;color:var(--t3);text-transform:uppercase;letter-spacing:0.08em;margin-bottom:4px;">Speeding events</div><div style="font-family:'IBM Plex Mono',monospace;font-size:16px;font-weight:600;color:${speedingCount>0?'var(--red)':'var(--green)'};">${speedingCount}</div></div></div>`;
+}
+
+function showSpeedTimeline(points){
+    const max=Math.max(...points.map(p=>p.speed));
+    document.getElementById('timeline-badge').textContent=`${points.length} data points`;
+    const bars=points.map(p=>{const h=Math.round((p.speed/Math.max(max,1))*60);const color=p.speed>100?'var(--red)':p.speed>80?'var(--amber)':'var(--green)';return`<div title="${p.time} — ${p.speed} km/h" style="flex:1;min-width:3px;height:${h}px;background:${color};border-radius:2px 2px 0 0;cursor:pointer;transition:opacity 0.15s;" onmouseover="this.style.opacity='0.7'" onmouseout="this.style.opacity='1'"></div>`;}).join('');
+    document.getElementById('speed-timeline').innerHTML=`<div style="display:flex;align-items:flex-end;gap:2px;height:70px;padding-bottom:4px;border-bottom:1px solid var(--border);">${bars}</div><div style="display:flex;justify-content:space-between;margin-top:6px;font-size:10px;color:var(--t3);"><span>${points[0]?.time||''}</span><span style="display:flex;gap:12px;align-items:center;"><span><span style="display:inline-block;width:8px;height:8px;background:var(--green);border-radius:2px;margin-right:3px;"></span>Normal</span><span><span style="display:inline-block;width:8px;height:8px;background:var(--amber);border-radius:2px;margin-right:3px;"></span>Speeding</span><span><span style="display:inline-block;width:8px;height:8px;background:var(--red);border-radius:2px;margin-right:3px;"></span>Severe</span></span><span>${points[points.length-1]?.time||''}</span></div>`;
+}
+
+function replayTrip(){
+    if(!currentTripPoints.length)return;
+    if(replayInterval){clearInterval(replayInterval);replayInterval=null;}
+    tripMarkers.forEach(m=>m.setMap(null));tripMarkers=[];
+    const startM=new google.maps.Marker({position:{lat:currentTripPoints[0].lat,lng:currentTripPoints[0].lng},map:tripMap,icon:{path:google.maps.SymbolPath.CIRCLE,scale:10,fillColor:'#0fb87a',fillOpacity:1,strokeColor:'#fff',strokeWeight:2}});
+    const vehicleM=new google.maps.Marker({position:{lat:currentTripPoints[0].lat,lng:currentTripPoints[0].lng},map:tripMap,icon:`http://maps.google.com/mapfiles/ms/icons/blue-dot.png`,zIndex:999});
+    tripMarkers.push(startM,vehicleM);
+    let i=0;const status=document.getElementById('replay-status');const btn=document.getElementById('replay-btn');
+    btn.textContent='&#9646; Stop';btn.onclick=stopReplay;
+    replayInterval=setInterval(()=>{
+        if(i>=currentTripPoints.length){stopReplay();return;}
+        const p=currentTripPoints[i];vehicleM.setPosition({lat:p.lat,lng:p.lng});vehicleM.setIcon(`http://maps.google.com/mapfiles/ms/icons/${p.speed>80?'red':'blue'}-dot.png`);tripMap.panTo({lat:p.lat,lng:p.lng});status.textContent=`${p.time} · ${p.speed} km/h`;status.className=p.speed>80?'cb-red':'cb-green';i++;
+    },300);
+}
+
+function stopReplay(){
+    if(replayInterval){clearInterval(replayInterval);replayInterval=null;}
+    const btn=document.getElementById('replay-btn');btn.textContent='&#9654; Replay route';btn.onclick=replayTrip;
+    document.getElementById('replay-status').textContent='Ready';document.getElementById('replay-status').className='cb-blue';
+}
+
+function clearTrip(){
+    stopReplay();tripMarkers.forEach(m=>m.setMap(null));tripMarkers=[];
+    if(tripPolyline){tripPolyline.setMap(null);tripPolyline=null;}
+    currentTripPoints=[];
+    document.getElementById('trip-summary').innerHTML=`<div class="empty">${EMPTY_TRIP}<p>Select a vehicle and date to see trip details</p></div>`;
+    document.getElementById('speed-timeline').innerHTML='<div class="empty"><p>Load a trip to see the speed timeline</p></div>';
+    document.getElementById('trip-points-badge').textContent='No trip loaded';document.getElementById('timeline-badge').textContent='No data';
+    document.getElementById('replay-btn').style.display='none';document.getElementById('clear-btn').style.display='none';document.getElementById('replay-status').style.display='none';
+}
+
+// ── GEOFENCING ────────────────────────────────────────────
+let geoMap=null,geoLayers=[],geoVehicleMarkers=[];
+let currentRoutePoints=[];
+
+function initGeoMap(){
+    if(geoMap)return;
+    geoMap=new google.maps.Map(document.getElementById('geo-map'),{
+        center:{lat:0.0236,lng:37.9062},zoom:6,
+        mapTypeControl:false,streetViewControl:false,styles:MAP_STYLES
+    });
+}
+
+async function loadGeoVehicles(){
+    try{
+        const res=await fetch(`${API}/vehicles`);const data=await res.json();
+        const sel=document.getElementById('geo-vehicle');
+        sel.innerHTML='<option value="all">All vehicles</option>'+data.vehicles.map(v=>`<option value="${v.plate}">${v.plate} — ${v.driver}</option>`).join('');
+        geoVehicleMarkers.forEach(m=>m.setMap(null));geoVehicleMarkers=[];
+        data.vehicles.forEach(v=>{
+            if(!v.location.lat&&!v.location.lng)return;
+            const color=v.speed>80?'red':v.status==='moving'?'green':'orange';
+            const m=new google.maps.Marker({position:{lat:v.location.lat,lng:v.location.lng},map:geoMap,title:v.plate,icon:`http://maps.google.com/mapfiles/ms/icons/${color}-dot.png`,label:{text:v.plate,fontSize:'10px',fontWeight:'bold',color:'#fff'}});
+            geoVehicleMarkers.push(m);
+        });
+    }catch(e){}
+}
+
+function quickRoute(start,end,name){
+    document.getElementById('geo-start').value=start;
+    document.getElementById('geo-end').value=end;
+    document.getElementById('geo-name').value=name;
+    previewRoute();
+}
+
+async function geocode(place){
+    const url=`https://nominatim.openstreetmap.org/search?q=${encodeURIComponent(place)}&format=json&limit=1`;
+    const res=await fetch(url,{headers:{'Accept-Language':'en','User-Agent':'ManyangaOS/1.0'}});
+    const data=await res.json();
+    if(!data.length)throw new Error(`Could not find "${place}"`);
+    return{lat:parseFloat(data[0].lat),lng:parseFloat(data[0].lon),name:data[0].display_name};
+}
+
+async function previewRoute(){
+    const start=document.getElementById('geo-start').value.trim();
+    const end=document.getElementById('geo-end').value.trim();
+    const status=document.getElementById('geo-preview-status');
+    const saveBtn=document.getElementById('geo-save-btn');
+    const msg=document.getElementById('geo-msg');
+    msg.textContent='';
+    if(!start||!end){msg.className='msg-err';msg.textContent='Please enter both start and end locations!';return;}
+    status.style.display='block';
+    status.style.color='var(--t2)';
+    status.textContent='Finding locations...';
+    saveBtn.style.display='none';
+    currentRoutePoints=[];
+    geoLayers.filter(l=>l._preview).forEach(l=>l.setMap(null));
+    geoLayers=geoLayers.filter(l=>!l._preview);
+    try{
+        const [startCoord,endCoord]=await Promise.all([geocode(start),geocode(end)]);
+        status.textContent='Calculating route...';
+        const url=`https://router.project-osrm.org/route/v1/driving/${startCoord.lng},${startCoord.lat};${endCoord.lng},${endCoord.lat}?overview=full&geometries=geojson&steps=false`;
+        const res=await fetch(url);
+        const data=await res.json();
+        if(data.code!=='Ok'||!data.routes.length)throw new Error('No route found between these locations');
+        const coords=data.routes[0].geometry.coordinates;
+        currentRoutePoints=coords.map(c=>({lat:c[1],lng:c[0]}));
+        const distanceKm=(data.routes[0].distance/1000).toFixed(1);
+        const durationMin=Math.round(data.routes[0].duration/60);
+        const hours=Math.floor(durationMin/60);
+        const mins=durationMin%60;
+        const durationStr=hours>0?`${hours}h ${mins}min`:`${mins} min`;
+        const routeLine=new google.maps.Polyline({path:currentRoutePoints,strokeColor:'#3b7fff',strokeOpacity:0.9,strokeWeight:5,map:geoMap});
+        routeLine._preview=true;
+        geoLayers.push(routeLine);
+        const startMarker=new google.maps.Marker({position:{lat:startCoord.lat,lng:startCoord.lng},map:geoMap,title:'Start',icon:{path:google.maps.SymbolPath.CIRCLE,scale:10,fillColor:'#0fb87a',fillOpacity:1,strokeColor:'#fff',strokeWeight:2}});
+        const endMarker=new google.maps.Marker({position:{lat:endCoord.lat,lng:endCoord.lng},map:geoMap,title:'End',icon:{path:google.maps.SymbolPath.CIRCLE,scale:10,fillColor:'#f04e4e',fillOpacity:1,strokeColor:'#fff',strokeWeight:2}});
+        startMarker._preview=true;endMarker._preview=true;
+        geoLayers.push(startMarker,endMarker);
+        const bounds=new google.maps.LatLngBounds();
+        currentRoutePoints.forEach(p=>bounds.extend(p));
+        geoMap.fitBounds(bounds);
+        status.innerHTML=`<div style="display:flex;gap:16px;flex-wrap:wrap;"><span style="color:var(--green);font-weight:600;">Route found!</span><span>Distance: <strong>${distanceKm} km</strong></span><span>Drive time: <strong>${durationStr}</strong></span><span>Points: <strong>${currentRoutePoints.length}</strong></span></div>`;
+        saveBtn.style.display='block';
+    }catch(e){
+        status.textContent=`Error: ${e.message}. Try adding the country e.g. "Kisumu, Kenya"`;
+        status.style.color='var(--red)';
+    }
+}
+
+async function saveRouteZone(){
+    const name=document.getElementById('geo-name').value.trim();
+    const assigned_to=document.getElementById('geo-vehicle').value;
+    const buffer=parseFloat(document.getElementById('geo-buffer').value)||500;
+    const msg=document.getElementById('geo-msg');
+    if(!name){msg.className='msg-err';msg.textContent='Please enter a zone name!';return;}
+    if(currentRoutePoints.length<2){msg.className='msg-err';msg.textContent='Please preview the route first!';return;}
+    const step=Math.max(1,Math.floor(currentRoutePoints.length/100));
+    const samplePoints=[];
+    for(let i=0;i<currentRoutePoints.length;i+=step)samplePoints.push(currentRoutePoints[i]);
+    if(samplePoints[samplePoints.length-1]!==currentRoutePoints[currentRoutePoints.length-1])
+        samplePoints.push(currentRoutePoints[currentRoutePoints.length-1]);
+    try{
+        const res=await fetch(`${API}/geofences`,{
+            method:'POST',
+            headers:{'Content-Type':'application/json'},
+            body:JSON.stringify({
+                name,type:'route',
+                lat:samplePoints[0].lat,lng:samplePoints[0].lng,
+                radius:0,buffer,
+                points:JSON.stringify(samplePoints),
+                assigned_to,alert_on:'exit'
+            })
+        });
+        const data=await res.json();
+        if(res.ok){
+            msg.className='msg-ok';
+            msg.textContent=`Route "${name}" saved! Vehicles going more than ${buffer}m off route will trigger alerts.`;
+            document.getElementById('geo-save-btn').style.display='none';
+            document.getElementById('geo-preview-status').style.display='none';
+            document.getElementById('geo-name').value='';
+            document.getElementById('geo-start').value='';
+            document.getElementById('geo-end').value='';
+            currentRoutePoints=[];
+            loadGeofences();
+        }else{msg.className='msg-err';msg.textContent=data.detail||'Error saving zone!';}
+    }catch(e){msg.className='msg-err';msg.textContent='Cannot connect to server!';}
+}
+
+async function loadGeofences(){
+    try{
+        const res=await fetch(`${API}/geofences`);const data=await res.json();
+        document.getElementById('geo-badge').textContent=`${data.total} active zones`;
+        geoLayers.filter(l=>!l._preview).forEach(l=>l.setMap(null));
+        geoLayers=geoLayers.filter(l=>l._preview);
+        if(!data.geofences.length){
+            document.getElementById('geo-list').innerHTML=`<div class="empty">${EMPTY_GEO}<p>No zones yet — type a route above and preview it!</p></div>`;
+            return;
+        }
+        let html='';
+        data.geofences.forEach(z=>{
+            try{
+                const pts=JSON.parse(z.points||'[]');
+                if(pts.length>=2){
+                    const poly=new google.maps.Polyline({path:pts,strokeColor:'#3b7fff',strokeOpacity:0.8,strokeWeight:4,map:geoMap});
+                    geoLayers.push(poly);
+                    const sM=new google.maps.Marker({position:pts[0],map:geoMap,title:`${z.name} — Start`,icon:{path:google.maps.SymbolPath.CIRCLE,scale:8,fillColor:'#0fb87a',fillOpacity:1,strokeColor:'#fff',strokeWeight:2}});
+                    const eM=new google.maps.Marker({position:pts[pts.length-1],map:geoMap,title:`${z.name} — End`,icon:{path:google.maps.SymbolPath.CIRCLE,scale:8,fillColor:'#f04e4e',fillOpacity:1,strokeColor:'#fff',strokeWeight:2}});
+                    const iw=new google.maps.InfoWindow({content:`<div style="font-family:'DM Sans',sans-serif;padding:8px;color:#111;min-width:160px;"><div style="font-weight:700;font-size:13px;margin-bottom:6px;">${z.name}</div><div style="font-size:12px;color:#555;">Corridor: ±${z.buffer}m from route</div><div style="font-size:12px;color:#555;">Assigned: ${z.assigned_to==='all'?'All vehicles':z.assigned_to}</div><div style="font-size:12px;color:#555;margin-top:4px;">Alert when vehicle exits route</div></div>`});
+                    sM.addListener('click',()=>iw.open(geoMap,sM));
+                    geoLayers.push(sM,eM);
+                }
+            }catch(e){}
+            html+=`<div class="d-row">
+                <div style="width:10px;height:10px;border-radius:50%;background:var(--blue);flex-shrink:0;box-shadow:0 0 0 3px rgba(59,127,255,0.15);"></div>
+                <div class="d-info">
+                    <div class="d-name">${z.name}</div>
+                    <div class="d-sub">Corridor ±${z.buffer}m &nbsp;·&nbsp; ${z.assigned_to==='all'?'All vehicles':z.assigned_to} &nbsp;·&nbsp; Alert when off route</div>
+                </div>
+                <span class="cb-blue" style="font-size:10px;white-space:nowrap;">Route</span>
+                <button class="btn-del" onclick="deleteGeofence(${z.id},'${z.name}')">Delete</button>
+            </div>`;
+        });
+        document.getElementById('geo-list').innerHTML=html;
+    }catch(e){document.getElementById('geo-list').innerHTML='<div class="empty"><p>Cannot connect to server</p></div>';}
+}
+
+async function deleteGeofence(id,name){
+    if(!confirm(`Delete zone "${name}"?`))return;
+    try{await fetch(`${API}/geofences/${id}`,{method:'DELETE'});loadGeofences();}
+    catch(e){alert('Cannot connect to server!');}
+}
+
+// ── GENERAL FUNCTIONS ─────────────────────────────────────
+function flyTo(plate){
+    const vehicle=allVehicles.find(v=>v.plate===plate);if(!vehicle||!map)return;
+    const lat=vehicle.location.lat,lng=vehicle.location.lng;if(!lat&&!lng)return;
+    map.panTo({lat,lng});map.setZoom(16);
+    if(markers[plate])google.maps.event.trigger(markers[plate],'click');
+    document.getElementById('map').scrollIntoView({behavior:'smooth',block:'center'});
+}
+
+function saveFines(){
+    fineNormal=parseInt(document.getElementById('fine-normal').value)||100;fineSevere=parseInt(document.getElementById('fine-severe').value)||200;
+    localStorage.setItem('fn',fineNormal);localStorage.setItem('fs',fineSevere);
+    const m=document.getElementById('fine-msg');m.textContent=`Saved — Normal: KES ${fineNormal} · Severe: KES ${fineSevere}`;
+    setTimeout(()=>m.textContent='',3000);
+}
+
+function saveSettings(){
+    const m=document.getElementById('settings-msg');m.className='msg-ok';m.textContent='Settings saved successfully!';
+    setTimeout(()=>m.textContent='',3000);
+}
+
+async function manualReset(){
+    try{
+        await fetch(`${API}/reset-scores`,{method:'POST'});
+        const m=document.getElementById('reset-msg');m.className='msg-ok';m.textContent='All scores and fines reset!';
+        setTimeout(()=>m.textContent='',3000);
+    }catch(e){document.getElementById('reset-msg').className='msg-err';document.getElementById('reset-msg').textContent='Cannot connect to server!';}
+}
+
+async function addVehicle(){
+    const plate=document.getElementById('vp').value.trim().toUpperCase();const driver=document.getElementById('vd').value.trim();const route=document.getElementById('vr').value.trim();const msg=document.getElementById('vmsg');
+    if(!plate||!driver||!route){msg.className='msg-err';msg.textContent='Please fill in all fields!';return;}
+    try{
+        const res=await fetch(`${API}/vehicles`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({plate,driver,route})});const data=await res.json();
+        if(res.ok){msg.className='msg-ok';msg.textContent=`Vehicle ${plate} added!`;document.getElementById('vp').value='';document.getElementById('vd').value='';document.getElementById('vr').value='';loadVehiclesTable();loadData();}
+        else{msg.className='msg-err';msg.textContent=data.detail||'Error!';}
+    }catch(e){msg.className='msg-err';msg.textContent='Cannot connect to server!';}
+}
+
+async function addDriver(){
+    const name=document.getElementById('dn').value.trim();const phone=document.getElementById('dph').value.trim();const license=document.getElementById('dl').value.trim();const plate=document.getElementById('dp').value.trim().toUpperCase();const msg=document.getElementById('dmsg');
+    if(!name||!phone||!license||!plate){msg.className='msg-err';msg.textContent='Please fill in all fields!';return;}
+    try{
+        const res=await fetch(`${API}/drivers`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name,phone,license,vehicle_plate:plate})});const data=await res.json();
+        if(res.ok){msg.className='msg-ok';msg.textContent=`Driver ${name} added and linked to ${plate}!`;document.getElementById('dn').value='';document.getElementById('dph').value='';document.getElementById('dl').value='';document.getElementById('dp').value='';loadDrivers();loadData();}
+        else{msg.className='msg-err';msg.textContent=data.detail||'Error!';}
+    }catch(e){msg.className='msg-err';msg.textContent='Cannot connect to server!';}
+}
+
+async function deleteVehicle(id,plate){
+    if(!confirm(`Delete vehicle ${plate}?`))return;
+    try{await fetch(`${API}/vehicles/${id}`,{method:'DELETE'});loadVehiclesTable();loadData();}
+    catch(e){alert('Cannot connect to server!');}
+}
+
+async function deleteDriver(id,name){
+    if(!confirm(`Delete driver ${name}?`))return;
+    try{await fetch(`${API}/drivers/${id}`,{method:'DELETE'});loadDrivers();}
+    catch(e){alert('Cannot connect to server!');}
+}
+
+function setTheme(theme){
+    document.body.className=theme?'theme-'+theme:'';localStorage.setItem('manyanga-theme',theme);
+    const ids=['dark','light','green','purple','red'];
+    ids.forEach(id=>{const el=document.getElementById('t-'+id);if(el){el.style.transform='scale(1)';el.style.boxShadow='none';}});
+    const active=document.getElementById('t-'+(theme||'dark'));
+    if(active){active.style.transform='scale(1.06)';active.style.boxShadow='0 0 0 2px var(--blue)';}
+}
+
+setInterval(()=>{document.getElementById('clock').textContent=new Date().toLocaleTimeString('en-KE');},1000);
+const savedTheme=localStorage.getItem('manyanga-theme')||'';
+setTheme(savedTheme);
+loadData();
+setInterval(loadData,10000);
+setInterval(loadFines, 10000);
+    </script>
+
+    <script async defer src="https://maps.googleapis.com/maps/api/js?key=AIzaSyAX1SQxRXaN_ElhUszJW_kez-802quPlrA&callback=initMap"></script>
+</body>
+
+</html>
